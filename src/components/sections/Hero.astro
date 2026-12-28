@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../../links";
 import Demo from "../demo/Demo.astro";
 import ButtonLink from "../ui/ButtonLink.astro";
 import Backdrop from "./Backdrop.astro";
@@ -11,7 +12,7 @@ import Backdrop from "./Backdrop.astro";
     <p class="description">
       A calendar for macOS that moves at the speed of your keyboard and looks the way you like.
     </p>
-    <ButtonLink href="/download" size="large">
+    <ButtonLink href={sitePath("/download")} size="large">
       Download for macOS
     </ButtonLink>
     <p class="note">For macOS on Apple Silicon and Intel.</p>

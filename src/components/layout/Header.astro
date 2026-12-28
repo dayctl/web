@@ -1,18 +1,20 @@
 ---
-import { links, pages } from "../../links";
+import { links, pages, sitePath } from "../../links";
 import ButtonLink from "../ui/ButtonLink.astro";
 import Appearance from "../ui/Appearance.astro";
 import "./header.css";
 
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const normalizePath = (href: string) =>
+  new URL(href, Astro.url).pathname.replace(/\/+$/, "") || "/";
+
 const current = (href: string) =>
-  href.replace("/#product", "/") === path ? ("page" as const) : undefined;
+  normalizePath(href) === normalizePath(Astro.url.pathname) ? ("page" as const) : undefined;
 ---
 
 <header class="site-header">
   <div class="container site-header-inner">
-    <a class="site-header-brand" href="/" aria-label="dayctl homepage">
-      <img src="/branding/app-icon.svg" alt="" width="32" height="32" />
+    <a class="site-header-brand" href={sitePath("/")} aria-label="dayctl homepage">
+      <img src={sitePath("/branding/app-icon.svg")} alt="" width="32" height="32" />
       <span>dayctl</span>
     </a>
 
@@ -39,7 +41,11 @@ const current = (href: string) =>
       <Appearance name="theme" label="Website appearance" />
     </div>
 
-    <ButtonLink href="/download" size="compact" current={current("/download")}>
+    <ButtonLink
+      href={sitePath("/download")}
+      size="compact"
+      current={current(sitePath("/download"))}
+    >
       Download
     </ButtonLink>
   </div>

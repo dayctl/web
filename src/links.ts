@@ -1,5 +1,9 @@
 const repository = "https://github.com/dayctl/dayctl";
 
+export function sitePath(path: string) {
+  return `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`;
+}
+
 export const links = {
   repository,
   releases: `${repository}/releases`,
@@ -9,7 +13,7 @@ export const links = {
 } as const;
 
 export const pages = [
-  { href: "/#product", label: "Product" },
-  { href: "/shortcuts", label: "Shortcuts" },
-  { href: "/changelog", label: "Changelog" },
+  { href: sitePath("/#product"), label: "Product" },
+  { href: sitePath("/shortcuts"), label: "Shortcuts" },
+  { href: sitePath("/changelog"), label: "Changelog" },
 ] as const;

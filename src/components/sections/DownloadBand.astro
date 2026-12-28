@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../../links";
 import { release } from "../../lib/release";
 import ButtonLink from "../ui/ButtonLink.astro";
 import CopyCommand from "../ui/CopyCommand.astro";
@@ -7,20 +8,14 @@ import Icon from "../ui/Icon.astro";
 
 <section class="container band" aria-labelledby="band-title" data-reveal>
   <div class="intro">
-    <img
-      class="app-icon"
-      src="/branding/app-icon.svg"
-      alt=""
-      width="64"
-      height="64"
-    />
+    <img class="app-icon" src={sitePath("/branding/app-icon.svg")} alt="" width="64" height="64" />
 
     <h2 id="band-title">Get dayctl.</h2>
 
     <p>Available for Apple Silicon and Intel Macs.</p>
 
     {release && (
-      <a class="version" href={`/changelog#${release.version}`}>
+      <a class="version" href={sitePath(`/changelog#${release.version}`)}>
         Version {release.version}
       </a>
     )}
@@ -28,7 +23,7 @@ import Icon from "../ui/Icon.astro";
 
   <div class="install">
     <div class="download">
-      <ButtonLink href="/download" size="large">
+      <ButtonLink href={sitePath("/download")} size="large">
         <Icon name="download" />
         Download for macOS
       </ButtonLink>

@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../../links";
 import MenuPanel from "./MenuPanel.astro";
 import "./reminder.css";
 ---
@@ -12,7 +13,7 @@ import "./reminder.css";
   </div>
   <MenuPanel />
   <div class="notice" data-alert>
-    <img src="/branding/app-icon.svg" alt="" width="36" height="36" />
+    <img src={sitePath("/branding/app-icon.svg")} alt="" width="36" height="36" />
     <p>
       <strong>Design review</strong>
       <span data-when>In 10 minutes, 15:00</span>
