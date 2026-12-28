@@ -1,0 +1,48 @@
+---
+import AccessSections from "../components/privacy/AccessSections.astro";
+import RightsSections from "../components/privacy/RightsSections.astro";
+import UseSections from "../components/privacy/UseSections.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/privacy.css";
+
+const sections = [
+  ["overview", "Overview"],
+  ["access", "Data we access"],
+  ["use", "How we use your data"],
+  ["google", "Google Calendar integration"],
+  ["storage", "Local storage and security"],
+  ["sharing", "Data sharing"],
+  ["retention", "Data retention and deletion"],
+  ["website", "Website privacy"],
+  ["changes", "Changes to this policy"],
+  ["contact", "Contact"],
+] as const;
+---
+
+<BaseLayout
+  title="dayctl privacy policy"
+  description="How the dayctl app and website access, use, store, share and delete data, including Google Calendar data."
+>
+  <div class="container page-head">
+    <h1>Privacy Policy</h1>
+    <p class="lead">
+      What the dayctl app and this website do with your data. Last updated{" "}
+      <time datetime="2026-12-28">28 December 2026</time>.
+    </p>
+  </div>
+
+  <div class="container sidebar-layout privacy">
+    <nav class="sidebar" aria-label="Sections">
+      {sections.map(([id, title]) => (
+        <a class="sidebar-item" href={`#${id}`}>
+          {title}
+        </a>
+      ))}
+    </nav>
+    <div class="policy">
+      <AccessSections />
+      <UseSections />
+      <RightsSections />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,94 @@
+---
+import { links } from "../../links";
+---
+
+<section id="sharing">
+  <h2>Data sharing</h2>
+  <p>The app connects directly to these services, only as needed:</p>
+  <ul>
+    <li>Google, when you connect a Google account.</li>
+    <li>
+      Microsoft, when you connect Outlook. dayctl only reads these calendars (<code>User.Read</code>
+      ,<code>Calendars.Read</code>, <code>offline_access</code>).
+    </li>
+    <li>
+      Your CalDAV provider, such as iCloud, Fastmail or your own server, or the address of a
+      calendar you subscribe to.
+    </li>
+    <li>
+      GitHub, to look for app updates: shortly after the app starts, then regularly while it runs.
+      The request carries no calendar data, but GitHub sees your IP address.
+    </li>
+  </ul>
+  <p>
+    Each service handles data under its own privacy policy. Export and copy actions move data only
+    where you choose.
+  </p>
+</section>
+
+<section id="retention">
+  <h2>Data retention and deletion</h2>
+  <p>Data stays on your Mac until you remove it. dayctl sets no expiry period.</p>
+  <ul>
+    <li>
+      <strong>Disconnecting an account</strong> in dayctl removes its saved token or password and
+      its downloaded calendars and events from the app. It does not delete anything from the
+      service. Unsent changes are discarded only if you confirm.
+    </li>
+    <li>
+      For Google, disconnecting also asks Google to revoke access. If you are offline or Google does
+      not confirm, remove dayctl at{" "}
+      <a href={links.googlePermissions}>your Google Account permissions</a>. For Microsoft, remove
+      access in your Microsoft account. For CalDAV, delete the app password at your provider.
+    </li>
+    <li>
+      <strong>Deleting a synchronized event</strong> in dayctl also deletes it from the service.
+    </li>
+    <li>
+      A calendar that was deleted or is no longer shared with you has its downloaded events removed,
+      except those with unsent changes.
+    </li>
+    <li>
+      Removing the app alone does not delete its data. Disconnect your accounts first, then delete
+      the two folders listed under Local storage, and any files you exported.
+    </li>
+  </ul>
+</section>
+
+<section id="website">
+  <h2>Website privacy</h2>
+  <ul>
+    <li>This website has no analytics, advertising, forms or cookies of its own.</li>
+    <li>
+      It is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security, as described in
+      the <a href={links.githubPrivacy}>GitHub privacy statement</a>.
+    </li>
+    <li>
+      Your browser's local storage keeps your appearance choices and whether the keyboard example
+      listens for keys. It is not sent anywhere.
+    </li>
+    <li>
+      The interactive calendar uses fictional events. What you type there stays in the page and is
+      gone when you reload.
+    </li>
+    <li>Pages load their files from this site. Links and downloads take you to GitHub.</li>
+  </ul>
+</section>
+
+<section id="changes">
+  <h2>Changes to this policy</h2>
+  <p>
+    Changes are published on this page with a new date. If the app starts using Google data in a new
+    way, you will be asked to agree before it does.
+  </p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>
+    Questions and requests can be opened as an issue in the{" "}
+    <a href={links.issues}>dayctl repository on GitHub</a>. Issues are public: do not include
+    personal or calendar data. Because the developers hold none of your data, you delete it yourself
+    as described above.
+  </p>
+</section>

@@ -10,6 +10,11 @@ export const links = {
   latest: `${repository}/releases/latest`,
   license: `${repository}/blob/main/LICENSE`,
   tap: "https://github.com/dayctl/homebrew-tap",
+  issues: `${repository}/issues`,
+  googleDataPolicy: "https://developers.google.com/terms/api-services-user-data-policy",
+  googlePermissions: "https://myaccount.google.com/permissions",
+  githubPrivacy:
+    "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
 } as const;
 
 export const pages = [
