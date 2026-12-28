@@ -11,6 +11,7 @@ export const links = {
   license: `${repository}/blob/main/LICENSE`,
   tap: "https://github.com/dayctl/homebrew-tap",
   issues: `${repository}/issues`,
+  privacyEmail: "nmrtn@hotmail.com",
   googleDataPolicy: "https://developers.google.com/terms/api-services-user-data-policy",
   googlePermissions: "https://myaccount.google.com/permissions",
   githubPrivacy:
