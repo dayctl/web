@@ -1,43 +1,35 @@
-# Astro Starter Kit: Minimal
+# dayctl web
+
+The website for [dayctl](https://github.com/dayctl/dayctl), a local-first calendar for macOS.
+
+Built with Astro, TypeScript and CSS.
+
+## Development
+
+Requires Node.js 22.23.4 or newer and pnpm.
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command        | Description                  |
+| -------------- | ---------------------------- |
+| `pnpm dev`     | Start the development server |
+| `pnpm build`   | Build the static website     |
+| `pnpm preview` | Preview the production build |
+| `pnpm check`   | Run project checks           |
+| `pnpm format`  | Format source files          |
+| `pnpm sync`    | Update content from dayctl   |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Content
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+Release information, changelog, keyboard shortcuts and themes are synchronized from dayctl.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Run `pnpm sync` after each release. The app repository must be available at `../dayctl` or specified through `DAYCTL_APP`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## License
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+See [LICENSE](LICENSE).
