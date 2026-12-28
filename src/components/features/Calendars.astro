@@ -1,0 +1,60 @@
+---
+import Icon from "../ui/Icon.astro";
+
+const sources = [
+  { name: "Google Calendar", note: "Two-way sync" },
+  { name: "CalDAV accounts", note: "Two-way sync", icon: "server" },
+  { name: "On my Mac", note: "Works offline", icon: "mac" },
+] as const;
+---
+
+<ul class="sources">
+  {sources.map((source) => (
+    <li>
+      {"icon" in source ? (
+        <Icon name={source.icon} size={28} />
+      ) : (
+        <img src="/icons/google-calendar.svg" alt="" width="28" height="28" />
+      )}
+      <strong>{source.name}</strong>
+      <span>
+        {source.note === "Two-way sync" && <Icon name="sync" size={14} />}
+        {source.note}
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sources {
+    display: grid;
+    gap: var(--space-3);
+    width: min(30rem, 100%);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    column-gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-5);
+    border-radius: var(--radius-panel);
+    background: var(--color-raised);
+    box-shadow: var(--shadow-float);
+  }
+
+  li > :global(:first-child) {
+    grid-row: span 2;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+</style>

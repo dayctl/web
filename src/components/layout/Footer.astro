@@ -1,0 +1,87 @@
+---
+import { links, pages } from "../../links";
+---
+
+<footer class="container footer">
+  <div class="identity">
+    <a class="brand" href="/" aria-label="dayctl homepage">
+      <img
+        src="/branding/app-icon.svg"
+        alt=""
+        width="28"
+        height="28"
+      />
+      <span>dayctl</span>
+    </a>
+
+  </div>
+
+  <nav aria-label="Footer">
+    {pages.map((page) => (
+      <a href={page.href}>{page.label}</a>
+    ))}
+    <a href="/download">Download</a>
+    <a href={links.repository}>GitHub</a>
+  </nav>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+    padding-block: var(--space-7);
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  .identity {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-foreground);
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  nav a,
+  .license {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  nav a:hover,
+  .license:hover {
+    color: var(--color-foreground);
+  }
+
+  .license {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 48rem) {
+    .footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-5);
+      padding-block: var(--space-6);
+    }
+  }
+</style>

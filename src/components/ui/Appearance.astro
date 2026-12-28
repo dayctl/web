@@ -1,0 +1,16 @@
+---
+import Segmented from "./Segmented.astro";
+
+interface Props {
+  name: string;
+  label: string;
+}
+
+const { name, label } = Astro.props;
+const modes = [
+  { value: "light", label: "Light", icon: "sun" },
+  { value: "dark", label: "Dark", icon: "moon" },
+] as const;
+---
+
+<Segmented name={name} label={label} options={modes} class="appearance" />

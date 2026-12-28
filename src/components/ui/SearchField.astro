@@ -1,0 +1,23 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="field">
+  <Icon name="search" />
+  <input type="search" data-search placeholder={label} aria-label={label} />
+  <button
+    type="button"
+    class="button compact icon quiet"
+    data-clear
+    aria-label="Clear search"
+    hidden
+  >
+    <Icon name="close" size={14} />
+  </button>
+</div>

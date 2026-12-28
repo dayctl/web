@@ -1,0 +1,167 @@
+---
+import CopyCommand from "../components/ui/CopyCommand.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import Icon from "../components/ui/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate, formatSize } from "../lib/format";
+import { release } from "../lib/release";
+import { links } from "../links";
+
+const builds = release && [
+  { name: "Apple Silicon", hint: "Macs with an M-series chip", file: release.downloads.arm64 },
+  { name: "Intel", hint: "Macs with an Intel processor", file: release.downloads.x64 },
+];
+---
+
+<BaseLayout title="Download dayctl" description="Download dayctl for macOS.">
+  <div class="container page-head">
+    <h1>Download dayctl</h1>
+    <p class="lead">
+      {release
+        ? `Version ${release.version}, released ${formatDate(release.date)}.`
+        : "Release details are unavailable right now. Get the latest version from GitHub."}
+    </p>
+  </div>
+
+  <div class="container stack">
+    {builds ? (
+      <div class="builds">
+        {builds.map((build) => (
+          <section>
+            <Icon name="chip" size={32} />
+            <h2>{build.name}</h2>
+            <p>{build.hint}</p>
+            <ButtonLink href={build.file.url}>
+              <Icon name="download" />
+              Download DMG
+              <span class="visually-hidden">for {build.name}</span>
+            </ButtonLink>
+            <small>
+              {build.file.name}, {formatSize(build.file.size)}
+            </small>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <div>
+        <ButtonLink href={links.latest}>Open the latest release</ButtonLink>
+      </div>
+    )}
+    <p class="lead">
+      Not sure which Mac you have? Open the Apple menu, choose About This Mac and look for{" "}
+      <strong>Chip</strong> (Apple Silicon) or <strong>Processor</strong> (Intel).
+    </p>
+
+    <section>
+      <h2>Homebrew</h2>
+      <CopyCommand command="brew install --cask dayctl/tap/dayctl" />
+      <p>To update later:</p>
+      <CopyCommand command="brew update" />
+      <CopyCommand command="brew upgrade --cask --greedy dayctl/tap/dayctl" />
+    </section>
+
+    <section>
+      <h2>Install from the disk image</h2>
+      <ol>
+        <li>
+          Open the downloaded <code>.dmg</code> file.
+        </li>
+        <li>Drag dayctl into Applications.</li>
+        <li>Open dayctl from Applications.</li>
+      </ol>
+    </section>
+
+    <section id="signing">
+      <h2>Signing and notarization</h2>
+      <p>
+        dayctl is not notarized by Apple yet and is not signed with an Apple developer certificate,
+        so macOS may block the first launch. First check that your copy came from this page, the
+        official GitHub release or the Homebrew tap. Then run this in Terminal:
+      </p>
+      <CopyCommand command="xattr -dr com.apple.quarantine /Applications/dayctl.app" />
+      <p>This removes the macOS quarantine check for dayctl only.</p>
+    </section>
+
+    <section>
+      <h2>Requirements</h2>
+      <ul>
+        {release && (
+          <li>
+            macOS {release.minimumMacOS} or later, as declared by the app. Older versions are not
+            verified.
+          </li>
+        )}
+        <li>An Apple Silicon or Intel Mac.</li>
+      </ul>
+      <p>
+        dayctl is available for macOS only. Linux and Windows are planned and not available yet.
+      </p>
+      <p>
+        <a class="text-link" href={links.releases}>
+          Previous releases
+        </a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+    align-items: start;
+    gap: var(--space-7);
+  }
+
+  .stack > p,
+  .stack > .builds {
+    grid-column: 1 / -1;
+  }
+
+  section {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  section :global(.command) {
+    justify-self: stretch;
+  }
+
+  .builds {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--space-6);
+  }
+
+  .builds section {
+    padding: var(--space-5);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  small {
+    overflow-wrap: anywhere;
+  }
+
+  #signing {
+    padding: var(--space-5);
+    border-radius: var(--radius-panel);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  p,
+  small,
+  li {
+    color: var(--color-muted);
+  }
+
+  code {
+    font-family: var(--font-mono);
+  }
+</style>

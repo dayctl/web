@@ -1,0 +1,62 @@
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop-now" data-now>
+    <span></span>
+  </div>
+</div>
+
+<script>
+  import "./backdrop";
+</script>
+
+<style>
+  .backdrop {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 56rem;
+    pointer-events: none;
+  }
+
+  .backdrop::before {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(var(--grid) 0 1px, transparent 1px 4rem),
+      repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 14.2857%);
+    mask-image: radial-gradient(130% 100% at 50% 0, #000 45%, transparent 82%);
+    content: "";
+    --grid: color-mix(in srgb, var(--color-foreground) 11%, transparent);
+  }
+
+  .backdrop-now {
+    position: absolute;
+    inset-inline: 0;
+    top: var(--now, 40%);
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--color-now) 12%,
+      color-mix(in srgb, var(--color-now) 22%, transparent) 30% 70%,
+      var(--color-now) 88%
+    );
+  }
+
+  span {
+    position: absolute;
+    left: max(0.75rem, 3%);
+    padding: 1px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    translate: 0 -50%;
+  }
+
+  @media (max-width: 48rem) {
+    .backdrop-now {
+      background: color-mix(in srgb, var(--color-now) 35%, transparent);
+    }
+  }
+</style>

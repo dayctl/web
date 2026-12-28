@@ -1,0 +1,117 @@
+---
+import Demo from "../demo/Demo.astro";
+import ButtonLink from "../ui/ButtonLink.astro";
+import Backdrop from "./Backdrop.astro";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <Backdrop />
+  <div class="container copy">
+    <h1 id="hero-title">run your own day.</h1>
+    <p class="description">
+      A calendar for macOS that moves at the speed of your keyboard and looks the way you like.
+    </p>
+    <ButtonLink href="/download" size="large">
+      Download for macOS
+    </ButtonLink>
+    <p class="note">For macOS on Apple Silicon and Intel.</p>
+  </div>
+  <div class="container calendar" id="product">
+    <Demo />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+    margin-top: calc(-1 * var(--header-flow));
+    padding-top: calc(var(--header-flow) + clamp(3rem, 7vw, 6rem));
+    background:
+      radial-gradient(
+        60rem 34rem at 30% 12rem,
+        color-mix(in srgb, var(--color-accent) 22%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        50rem 30rem at 75% 18rem,
+        light-dark(rgb(139 92 246 / 10%), rgb(139 92 246 / 14%)),
+        transparent 70%
+      );
+  }
+
+  .copy,
+  .calendar {
+    display: grid;
+    min-width: 0;
+  }
+
+  .copy {
+    justify-items: center;
+    gap: var(--space-5);
+    text-align: center;
+  }
+
+  .copy > * {
+    animation: rise 600ms var(--ease-out) both;
+  }
+
+  .copy > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .copy > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 8vw, 6.5rem);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .description {
+    max-width: 32rem;
+    color: var(--color-muted);
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    text-wrap: balance;
+  }
+
+  .note {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .calendar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    animation: float-in 800ms var(--ease-out) 180ms backwards;
+  }
+
+  @keyframes float-in {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+      scale: 0.98;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copy > *,
+    .calendar {
+      animation: none;
+    }
+  }
+</style>

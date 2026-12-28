@@ -1,0 +1,13 @@
+---
+interface Props {
+  name: string;
+  label: string;
+}
+
+const { name, label } = Astro.props;
+---
+
+<span class="picker" data-picker={name}>
+  <button type="button" class="picker-value" data-label={label} aria-haspopup="true"></button>
+  <span class="picker-menu" popover role="group" aria-label={label}></span>
+</span>

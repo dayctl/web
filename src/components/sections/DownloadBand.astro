@@ -1,0 +1,137 @@
+---
+import { release } from "../../lib/release";
+import ButtonLink from "../ui/ButtonLink.astro";
+import CopyCommand from "../ui/CopyCommand.astro";
+import Icon from "../ui/Icon.astro";
+---
+
+<section class="container band" aria-labelledby="band-title" data-reveal>
+  <div class="intro">
+    <img
+      class="app-icon"
+      src="/branding/app-icon.svg"
+      alt=""
+      width="64"
+      height="64"
+    />
+
+    <h2 id="band-title">Get dayctl.</h2>
+
+    <p>Available for Apple Silicon and Intel Macs.</p>
+
+    {release && (
+      <a class="version" href={`/changelog#${release.version}`}>
+        Version {release.version}
+      </a>
+    )}
+  </div>
+
+  <div class="install">
+    <div class="download">
+      <ButtonLink href="/download" size="large">
+        <Icon name="download" />
+        Download for macOS
+      </ButtonLink>
+    </div>
+
+    <div class="brew">
+      <span class="label">Install with Homebrew</span>
+      <CopyCommand command="brew install --cask dayctl/tap/dayctl" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    margin-top: var(--space-8);
+    padding: clamp(2rem, 5vw, 4.5rem);
+    border-radius: var(--radius-window);
+    background:
+      radial-gradient(
+        ellipse at 0% 0%,
+        color-mix(in srgb, var(--color-accent) 9%, transparent),
+        transparent 65%
+      ),
+      var(--color-surface);
+  }
+
+  .intro {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  .app-icon {
+    margin-bottom: var(--space-2);
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+
+  p {
+    color: var(--color-muted);
+    font-size: var(--text-lg);
+  }
+
+  .version {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .version:hover {
+    color: var(--color-foreground);
+  }
+
+  .install {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+    width: 100%;
+    max-width: 30rem;
+    justify-self: end;
+  }
+
+  .download :global(a) {
+    width: 100%;
+  }
+
+  .brew {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .label {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .brew :global(.command) {
+    background: var(--color-background);
+  }
+
+  @media (max-width: 48rem) {
+    .band {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .intro {
+      justify-items: center;
+      text-align: center;
+    }
+
+    .install {
+      justify-self: center;
+    }
+  }
+</style>

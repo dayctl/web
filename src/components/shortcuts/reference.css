@@ -1,0 +1,124 @@
+.reference {
+  grid-template-areas:
+    "nav top"
+    "nav list";
+  grid-template-rows: auto 1fr;
+  min-height: 36rem;
+}
+
+.reference [hidden] {
+  display: none;
+}
+
+.reference-top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.reference-top .field {
+  flex: 1;
+  min-width: min(16rem, 100%);
+}
+
+.reference-nav {
+  grid-area: nav;
+  display: grid;
+  gap: 2px;
+}
+
+.reference-list {
+  grid-area: list;
+  display: grid;
+  align-content: start;
+  gap: var(--space-7);
+  min-width: 0;
+}
+
+.reference-list section {
+  animation: reference-in var(--duration-base) var(--ease-out);
+}
+
+.reference h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+}
+
+.reference .hint {
+  margin-bottom: var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.reference dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(28rem, 100%), 1fr));
+  column-gap: var(--space-7);
+  margin: 0;
+}
+
+.reference dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-height: var(--control-large);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.reference dd {
+  margin: 0;
+}
+
+.reference code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.reference[data-mode="standard"] .vim,
+.reference[data-mode="vim"] .standard {
+  display: none;
+}
+
+.reference .empty {
+  color: var(--color-muted);
+}
+
+@keyframes reference-in {
+  from {
+    opacity: 0;
+    translate: 0 0.25rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .reference {
+    grid-template-areas:
+      "top"
+      "nav"
+      "list";
+    grid-template-rows: none;
+  }
+
+  .reference-nav {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .reference-nav button {
+    flex: none;
+    width: auto;
+    background: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reference-list section {
+    animation: none;
+  }
+}

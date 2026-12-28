@@ -1,0 +1,62 @@
+---
+import { links, pages } from "../../links";
+import ButtonLink from "../ui/ButtonLink.astro";
+import Appearance from "../ui/Appearance.astro";
+import "./header.css";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (href: string) =>
+  href.replace("/#product", "/") === path ? ("page" as const) : undefined;
+---
+
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="site-header-brand" href="/" aria-label="dayctl homepage">
+      <img src="/branding/app-icon.svg" alt="" width="32" height="32" />
+      <span>dayctl</span>
+    </a>
+
+    <button
+      class="site-header-toggle"
+      type="button"
+      popovertarget="site-menu"
+      aria-label="Toggle navigation"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="site-header-menu" id="site-menu" popover>
+      <nav class="site-header-nav" aria-label="Main navigation">
+        {pages.map((page) => (
+          <a href={page.href} aria-current={current(page.href)}>
+            {page.label}
+          </a>
+        ))}
+        <a href={links.repository}>GitHub</a>
+      </nav>
+
+      <Appearance name="theme" label="Website appearance" />
+    </div>
+
+    <ButtonLink href="/download" size="compact" current={current("/download")}>
+      Download
+    </ButtonLink>
+  </div>
+</header>
+
+<script>
+  import "./theme";
+
+  const menu = document.querySelector<HTMLElement>("#site-menu");
+
+  menu?.addEventListener("click", (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest("a") &&
+      menu.matches(":popover-open")
+    ) {
+      menu.hidePopover();
+    }
+  });
+</script>

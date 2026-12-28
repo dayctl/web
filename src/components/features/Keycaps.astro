@@ -1,0 +1,38 @@
+---
+import "./keycaps.css";
+
+const keys = [
+  ["h", "left", "Previous day"],
+  ["j", "down", "Later"],
+  ["k", "up", "Earlier"],
+  ["l", "right", "Next day"],
+] as const;
+---
+
+<div class="keycaps" data-keycaps role="group" aria-label="Try the h j k l keys">
+  <div class="keycaps-grid" aria-hidden="true">
+    <span style="--x: 0; --y: 1">Standup</span>
+    <span style="--x: 1; --y: 3; --n: 2">Planning</span>
+    <span style="--x: 3; --y: 0; --n: 2">Deep work</span>
+    <span style="--x: 4; --y: 4">Lunch</span>
+    <i data-cursor></i>
+  </div>
+  <p data-position role="status">
+    Press h j k l, or tap them.
+  </p>
+  <div class="keycaps-row">
+    {keys.map(([key, direction, label]) => (
+      <button type="button" data-move={direction} data-key={key} aria-label={`${key}: ${label}`}>
+        {key}
+      </button>
+    ))}
+  </div>
+  <label class="keycaps-auto">
+    <input type="checkbox" data-auto checked />
+    Listen for h j k l without clicking
+  </label>
+</div>
+
+<script>
+  import "./keycaps";
+</script>

@@ -1,0 +1,367 @@
+{
+  "version": "0.2.9",
+  "shortcuts": [
+    {
+      "category": "Navigation",
+      "action": "Previous / next day",
+      "standard": "`←` / `→`",
+      "vim": "`h` / `l`"
+    },
+    {
+      "category": "Navigation",
+      "action": "Previous / next time slot (or week, in Month)",
+      "standard": "`↑` / `↓`",
+      "vim": "`k` / `j`"
+    },
+    {
+      "category": "Navigation",
+      "action": "Previous / next period",
+      "standard": "`Page Up` / `Page Down`",
+      "vim": "`[` / `]`"
+    },
+    {
+      "category": "Navigation",
+      "action": "Previous / next month",
+      "standard": "`Shift+Page Up` / `Shift+Page Down`",
+      "vim": "`H` / `L`"
+    },
+    {
+      "category": "Navigation",
+      "action": "Start / end of month",
+      "standard": "",
+      "vim": "`gg` / `G`"
+    },
+    {
+      "category": "Navigation",
+      "action": "First / last time slot of the day",
+      "standard": "`Home` / `End`",
+      "vim": "`0` / `$`"
+    },
+    {
+      "category": "Navigation",
+      "action": "Today",
+      "standard": "`Mod+T`",
+      "vim": "`t`"
+    },
+    {
+      "category": "Calendar views",
+      "action": "Day",
+      "standard": "`Mod+Alt+1`",
+      "vim": "`d`"
+    },
+    {
+      "category": "Calendar views",
+      "action": "Week",
+      "standard": "`Mod+Alt+2`",
+      "vim": "`w`"
+    },
+    {
+      "category": "Calendar views",
+      "action": "Month",
+      "standard": "`Mod+Alt+3`",
+      "vim": "`m`"
+    },
+    {
+      "category": "Calendar views",
+      "action": "Custom N-day view",
+      "standard": "",
+      "vim": "`g` + digit"
+    },
+    {
+      "category": "Events",
+      "action": "New event at the cursor",
+      "standard": "`Mod+N`",
+      "vim": "`a`"
+    },
+    {
+      "category": "Events",
+      "action": "Open selected event, or create at the cursor",
+      "standard": "`Enter`",
+      "vim": "`Enter`"
+    },
+    {
+      "category": "Events",
+      "action": "Edit selected event",
+      "standard": "`Mod+E`",
+      "vim": "`e`"
+    },
+    {
+      "category": "Events",
+      "action": "Delete selected event",
+      "standard": "`Delete` / `Backspace`",
+      "vim": "`x`"
+    },
+    {
+      "category": "Events",
+      "action": "Copy selected event",
+      "standard": "`Mod+C`",
+      "vim": "`y`"
+    },
+    {
+      "category": "Events",
+      "action": "Paste at the cursor",
+      "standard": "`Mod+V`",
+      "vim": "`p`"
+    },
+    {
+      "category": "Events",
+      "action": "Undo the last reschedule",
+      "standard": "`Mod+Z`",
+      "vim": "`u`"
+    },
+    {
+      "category": "Events",
+      "action": "Find a visible event",
+      "standard": "`Mod+F`",
+      "vim": "`f`"
+    },
+    {
+      "category": "Events",
+      "action": "Next / previous event (event focus)",
+      "standard": "`Tab` / `Shift+Tab`",
+      "vim": "`Tab` / `Shift+Tab`"
+    },
+    {
+      "category": "Selection",
+      "action": "Select a time range",
+      "standard": "",
+      "vim": "`v`"
+    },
+    {
+      "category": "Selection",
+      "action": "Select whole days",
+      "standard": "",
+      "vim": "`V`"
+    },
+    {
+      "category": "Selection",
+      "action": "New event from the selection",
+      "standard": "",
+      "vim": "`a` or `Enter`"
+    },
+    {
+      "category": "Search",
+      "action": "Search events",
+      "standard": "`Mod+Shift+F`",
+      "vim": "`Mod+Shift+F`"
+    },
+    {
+      "category": "Command palette",
+      "action": "Command palette",
+      "standard": "`Mod+K`",
+      "vim": "`Mod+K`"
+    },
+    {
+      "category": "Command line",
+      "action": "Command line",
+      "standard": "`Mod+Shift+K`",
+      "vim": "`Mod+Shift+K`, `:`"
+    },
+    {
+      "category": "Application controls",
+      "action": "Keyboard shortcuts help",
+      "standard": "`F1`, `Mod+/`",
+      "vim": "`F1`, `Mod+/`, `?`"
+    },
+    {
+      "category": "Application controls",
+      "action": "Open Settings",
+      "standard": "`Mod+,`",
+      "vim": "`Mod+,`"
+    },
+    {
+      "category": "Application controls",
+      "action": "Open a calendar window",
+      "standard": "`Mod+1`",
+      "vim": "`Mod+1`"
+    },
+    {
+      "category": "Application controls",
+      "action": "Toggle the sidebar",
+      "standard": "`Mod+B`",
+      "vim": "`b`"
+    },
+    {
+      "category": "Application controls",
+      "action": "Cancel / close",
+      "standard": "`Escape`",
+      "vim": "`Escape`"
+    }
+  ],
+  "commands": [
+    {
+      "usage": "`:today`, `:next`, `:prev` (`:previous`)",
+      "action": "Go to today or by one period"
+    },
+    {
+      "usage": "`:goto <date>` (`:go`), `:tomorrow`, `:yesterday`",
+      "action": "Go to a date"
+    },
+    {
+      "usage": "`:view <day, week, month or 2 to 6>`, `:day`, `:week`, `:month`",
+      "action": "Change the view"
+    },
+    {
+      "usage": "`:new [date] [time] [title] [@calendar]`",
+      "action": "Open a new event with these values"
+    },
+    {
+      "usage": "`:find [words]` (`:search`)",
+      "action": "Search events"
+    },
+    {
+      "usage": "`:open`, `:edit`, `:duplicate`, `:copy`, `:paste`",
+      "action": "Act on the selected event"
+    },
+    {
+      "usage": "`:move <date>` (`:reschedule`)",
+      "action": "Move the selected event to a date or time"
+    },
+    {
+      "usage": "`:calendar move <calendar>`",
+      "action": "Move the selected event to another calendar"
+    },
+    {
+      "usage": "`:delete`",
+      "action": "Delete the selected event after the usual confirmation"
+    },
+    {
+      "usage": "`:undo`",
+      "action": "Undo the last reschedule"
+    },
+    {
+      "usage": "`:calendar list` (`:calendars`)",
+      "action": "List calendars"
+    },
+    {
+      "usage": "`:calendar show`, `hide` or `toggle <calendar>`",
+      "action": "Change what is visible"
+    },
+    {
+      "usage": "`:calendar default <calendar>`",
+      "action": "Choose the calendar for new events"
+    },
+    {
+      "usage": "`:sync [account]`, `:sync status`",
+      "action": "Synchronize, or show the state of each account"
+    },
+    {
+      "usage": "`:theme <theme, system, light or dark>`",
+      "action": "Change the appearance, or the theme of the current light or dark mode"
+    },
+    {
+      "usage": "`:accent <automatic, system, theme or #RRGGBB>`",
+      "action": "Change the accent color"
+    },
+    {
+      "usage": "`:style <style>`, `:motion <intensity>`",
+      "action": "Change event style or motion"
+    },
+    {
+      "usage": "`:layout <layout>`, `:focus`",
+      "action": "Change the layout"
+    },
+    {
+      "usage": "`:sidebar`, `:timeline`, `:panel`, `:statusbar`, `:toolbar`",
+      "action": "Toggle a part of the window, or add `show` or `hide`"
+    },
+    {
+      "usage": "`:weeknumbers`, `:scheduled-time`, `:grid`, `:cursor`",
+      "action": "The same for calendar details"
+    },
+    {
+      "usage": "`:dim-past [on or off]`",
+      "action": "Dim past events"
+    },
+    {
+      "usage": "`:settings [section]`, `:shortcuts`, `:keymap <standard or vim>`",
+      "action": "Open Settings or change the keymap"
+    },
+    {
+      "usage": "`:config open` (`:config`), `reveal`, `reload`, `validate`, `export`",
+      "action": "Work with the configuration file"
+    },
+    {
+      "usage": "`:upcoming`",
+      "action": "Open the next event"
+    },
+    {
+      "usage": "`:notifications`, `:notifications settings`",
+      "action": "Show the reminder history, or its settings"
+    },
+    {
+      "usage": "`:notifications test`",
+      "action": "Send a test notification"
+    },
+    {
+      "usage": "`:snooze [minutes]`, `:dismiss`",
+      "action": "Act on the newest reminder"
+    },
+    {
+      "usage": "`:menubar [show or hide]`",
+      "action": "Toggle the menu bar calendar"
+    },
+    {
+      "usage": "`:update check` (`:update`), `:version` (`:whatsnew`)",
+      "action": "Check for updates, or show the version and its changes"
+    },
+    {
+      "usage": "`:doctor`",
+      "action": "Show diagnostics without event content or account names"
+    },
+    {
+      "usage": "`:help [command]`, `:commands`",
+      "action": "Shortcuts, help for one command, or every command"
+    },
+    {
+      "usage": "`:quit`",
+      "action": "Quit dayctl"
+    }
+  ],
+  "dates": [
+    {
+      "form": "`today`, `tomorrow`, `yesterday`",
+      "meaning": "Relative to today"
+    },
+    {
+      "form": "`monday`, `next monday`, `last friday`, `this friday`",
+      "meaning": "The coming day including today, after today, before today, or in this week"
+    },
+    {
+      "form": "`next week`, `last month`, `next year`",
+      "meaning": "One unit from today"
+    },
+    {
+      "form": "`+3d`, `-2w`, `+1m`, `+1y`",
+      "meaning": "Days, weeks, months or years from today. A missing day becomes the end of the month"
+    },
+    {
+      "form": "`2027-01-04`",
+      "meaning": "Always year, month, day"
+    },
+    {
+      "form": "`4.1.2027`, `4/1`",
+      "meaning": "Read in the order of the date format setting. Without a year, this year"
+    },
+    {
+      "form": "`week 12`, `w12`, `week 12 2027`",
+      "meaning": "Monday of the ISO week"
+    },
+    {
+      "form": "`january`, `january 2027`, `4 january`",
+      "meaning": "The first of the month, or that day, in English or the system language"
+    },
+    {
+      "form": "`2027`",
+      "meaning": "1 January"
+    },
+    {
+      "form": "`14:30`, `2:30 pm`, `now`",
+      "meaning": "A time on the selected day. `now` also goes to today"
+    },
+    {
+      "form": "`tomorrow 14:30`",
+      "meaning": "A day followed by a time"
+    }
+  ]
+}

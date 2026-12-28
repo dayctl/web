@@ -1,0 +1,36 @@
+---
+import MenuPanel from "./MenuPanel.astro";
+import "./reminder.css";
+---
+
+<div class="reminder" data-reminder>
+  <div class="menubar">
+    <button type="button" aria-expanded="true" data-menu>
+      <b aria-hidden="true">28</b>
+      Design review in 10m
+    </button>
+  </div>
+  <MenuPanel />
+  <div class="notice" data-alert>
+    <img src="/branding/app-icon.svg" alt="" width="36" height="36" />
+    <p>
+      <strong>Design review</strong>
+      <span data-when>In 10 minutes, 15:00</span>
+    </p>
+    <div class="notice-actions">
+      <button type="button" class="button compact" data-snooze>
+        Snooze
+      </button>
+      <button type="button" class="button compact" data-dismiss>
+        Dismiss
+      </button>
+    </div>
+  </div>
+  <button type="button" class="button compact again" data-again hidden>
+    Show the reminder again
+  </button>
+</div>
+
+<script>
+  import "./reminder";
+</script>

@@ -1,0 +1,21 @@
+---
+import { keyParts } from "../../lib/keys";
+
+interface Props {
+  value: string;
+}
+
+const parts = keyParts(Astro.props.value);
+---
+
+{parts.map((part) =>
+  part.key ? (
+    <span class="keys">
+      {part.text.split(" ").map((key) => (
+        <kbd class="keycap">{key}</kbd>
+      ))}
+    </span>
+  ) : (
+    part.text
+  ),
+)}

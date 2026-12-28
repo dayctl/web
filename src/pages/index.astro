@@ -1,16 +1,62 @@
 ---
+import Calendars from "../components/features/Calendars.astro";
+import Feature from "../components/features/Feature.astro";
+import Keycaps from "../components/features/Keycaps.astro";
+import Reminder from "../components/features/Reminder.astro";
+import Themes from "../components/features/Themes.astro";
+import DownloadBand from "../components/sections/DownloadBand.astro";
+import Hero from "../components/sections/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <Hero />
+  <div class="features">
+    <Feature
+      title="Both hands stay put."
+      tone="yellow"
+      text="Move through your week like text in Vim, or stay with arrows and ⌘. Every binding can be changed."
+    >
+      <a slot="link" class="text-link" href="/shortcuts">
+        All shortcuts
+      </a>
+      <Keycaps />
+    </Feature>
+    <Feature
+      title="Know what is next."
+      tone="purple"
+      flip
+      text="Native notifications with snooze, and a menu bar calendar that counts down to your next event."
+    >
+      <Reminder />
+    </Feature>
+    <Feature
+      title="Your calendars stay yours."
+      tone="blue"
+      text="Events live in a database on your Mac and work offline. No dayctl account and no dayctl server."
+    >
+      <Calendars />
+    </Feature>
+    <Feature
+      title="Make it yours."
+      flip
+      tone="green"
+      text="Seven themes in light and dark, accent colors, event styles and workspace layouts."
+    >
+      <a slot="link" class="text-link" href="#product">
+        Try themes in the calendar
+      </a>
+      <Themes />
+    </Feature>
+  </div>
+  <DownloadBand />
+</BaseLayout>
+
+<style>
+  .features {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 5rem);
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+</style>

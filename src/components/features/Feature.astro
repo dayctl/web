@@ -1,0 +1,23 @@
+---
+import "./feature.css";
+
+interface Props {
+  title: string;
+  text: string;
+  tone: "yellow" | "purple" | "blue" | "green";
+  flip?: boolean;
+}
+
+const { title, text, tone, flip = false } = Astro.props;
+---
+
+<section class:list={["feature", "container", { flip }]} data-reveal>
+  <div class="feature-text">
+    <h2>{title}</h2>
+    <p class="lead">{text}</p>
+    <slot name="link" />
+  </div>
+  <div class:list={["feature-art", tone]}>
+    <slot />
+  </div>
+</section>

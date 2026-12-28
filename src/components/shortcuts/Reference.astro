@@ -1,0 +1,128 @@
+---
+import data from "../../data/shortcuts.json";
+import Icon from "../ui/Icon.astro";
+import Keys from "../ui/Keys.astro";
+import SearchField from "../ui/SearchField.astro";
+import Segmented from "../ui/Segmented.astro";
+import "./reference.css";
+
+const plain = (value: string) => value.replaceAll("`", "");
+const search = (...parts: string[]) =>
+  plain(parts.join(" ")).replaceAll("Mod", "mod cmd ⌘").toLowerCase();
+
+const shortcutGroups = [...new Set(data.shortcuts.map((item) => item.category))].map((title) => ({
+  title,
+  rows: data.shortcuts
+    .filter((item) => item.category === title)
+    .map((item) => ({
+      label: item.action,
+      standard: item.standard,
+      vim: item.vim,
+      code: "",
+    })),
+}));
+const typed = [
+  { title: "Commands", rows: data.commands.map((item) => [item.action, item.usage]) },
+  { title: "Typed dates", rows: data.dates.map((item) => [item.meaning, item.form]) },
+].map(({ title, rows }) => ({
+  title,
+  rows: rows.map(([label, code]) => ({
+    label: plain(label!),
+    standard: "",
+    vim: "",
+    code: plain(code!),
+  })),
+}));
+const groups = [...shortcutGroups, ...typed];
+const icons: Record<string, Parameters<typeof Icon>[0]["name"]> = {
+  Navigation: "navigate",
+  "Calendar views": "eye",
+  Events: "calendar",
+  Selection: "select",
+  Search: "search",
+  "Command palette": "command",
+  "Command line": "terminal",
+  "Application controls": "sliders",
+  Commands: "keyboard",
+  "Typed dates": "clock",
+};
+const keymaps = [
+  { value: "standard", label: "Standard" },
+  { value: "vim", label: "Vim" },
+];
+---
+
+<div class="reference sidebar-layout container" data-reference>
+  <div class="reference-top">
+    <SearchField label="Search every shortcut and command" />
+    <Segmented name="keymap" label="Keymap" options={keymaps} value="standard" class="regular" />
+  </div>
+
+  <div class="reference-nav sidebar" role="group" aria-label="Category">
+    {groups.map((group, index) => (
+      <button
+        type="button"
+        class="sidebar-item"
+        data-category={group.title}
+        aria-pressed={index === 0 ? "true" : "false"}
+      >
+        <Icon name={icons[group.title] ?? "keyboard"} />
+        {group.title}
+      </button>
+    ))}
+  </div>
+
+  <div class="reference-list">
+    <p class="visually-hidden" role="status" data-count></p>
+    {groups.map((group, index) => (
+      <section data-section={group.title} hidden={index > 0}>
+        <h2>{group.title}</h2>
+        {group.title === "Commands" && (
+          <p class="hint">
+            Open the command line with <Keys value="`Mod+Shift+K`" />, or <Keys value="`:`" /> in
+            Vim.
+          </p>
+        )}
+        <dl>
+          {group.rows.map((row) => (
+            <div
+              data-row
+              data-standard={
+                row.code
+                  ? search(row.label, row.code)
+                  : row.standard && search(row.label, row.standard)
+              }
+              data-vim={
+                row.code ? search(row.label, row.code) : row.vim && search(row.label, row.vim)
+              }
+              hidden={!row.code && !row.standard}
+            >
+              <dt>{row.label}</dt>
+              {row.code ? (
+                <dd>
+                  <code>{row.code}</code>
+                </dd>
+              ) : (
+                <Fragment>
+                  <dd class="standard">
+                    <Keys value={row.standard} />
+                  </dd>
+                  <dd class="vim">
+                    <Keys value={row.vim} />
+                  </dd>
+                </Fragment>
+              )}
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+    <p class="empty" data-none hidden>
+      Nothing matches. Try another word or the other keymap.
+    </p>
+  </div>
+</div>
+
+<script>
+  import "./filter";
+</script>

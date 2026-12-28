@@ -1,0 +1,71 @@
+---
+import Versions from "../components/changelog/Versions.astro";
+import Icon from "../components/ui/Icon.astro";
+import releases from "../data/changelog.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate } from "../lib/format";
+import { release } from "../lib/release";
+import "../styles/changelog.css";
+
+const types = ["Added", "Improved", "Fixed", "Removed", "Security"];
+---
+
+<BaseLayout title="dayctl changelog" description="What changed in each release of dayctl.">
+  <div class="container page-head">
+    <h1>Changelog</h1>
+    <p class="lead">What changed in each release of dayctl.</p>
+  </div>
+
+  <div class="container sidebar-layout changelog">
+    <Versions releases={releases} latest={release?.version} />
+
+    <div>
+      {releases.map((item) => (
+        <article id={`v${item.version}`}>
+          <header>
+            <h2>
+              <a href={`#v${item.version}`}>{item.version}</a>
+            </h2>
+            <button
+              type="button"
+              class="button compact icon quiet permalink"
+              data-permalink={`#v${item.version}`}
+              aria-label={`Copy link to ${item.version}`}
+            >
+              <Icon name="link" />
+            </button>
+            {item.date && <time datetime={item.date}>{formatDate(item.date)}</time>}
+            {item.version === release?.version && <strong>Latest</strong>}
+            {item.url && (
+              <a
+                class="text-link"
+                href={item.url}
+                aria-label={`Download ${item.version} on GitHub`}
+              >
+                Download
+              </a>
+            )}
+          </header>
+          <div class="notes">
+            {types.map((type) => {
+              const entries = item.entries.filter((entry) => entry.type === type);
+              return (
+                entries.length > 0 && (
+                  <section>
+                    <h3>{type}</h3>
+                    <ul>
+                      {entries.map((entry) => (
+                        <li>{entry.description.replaceAll("`", "")}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )
+              );
+            })}
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="visually-hidden" role="status" data-permalink-status></p>
+  </div>
+</BaseLayout>

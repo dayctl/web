@@ -1,0 +1,659 @@
+[
+  {
+    "version": "0.2.9",
+    "date": "2026-12-27",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.9",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Event reminders and native macOS notifications with snooze and history."
+      },
+      {
+        "type": "Added",
+        "description": "Support for Google Calendar reminders and CalDAV alarms."
+      },
+      {
+        "type": "Added",
+        "description": "Menu bar calendar with event countdowns and quick add."
+      },
+      {
+        "type": "Added",
+        "description": "Custom app icons in yellow, black and white."
+      },
+      {
+        "type": "Improved",
+        "description": "App branding and background operation."
+      }
+    ]
+  },
+  {
+    "version": "0.2.8",
+    "date": "2026-12-27",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.8",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Redesigned Settings in a separate macOS window with advanced options, visual previews and unified search."
+      },
+      {
+        "type": "Added",
+        "description": "Custom themes, system accent color, translucent sidebar, event styles and workspace layouts."
+      },
+      {
+        "type": "Added",
+        "description": "Live TOML configuration with import, export, custom command aliases and keybindings."
+      },
+      {
+        "type": "Added",
+        "description": "Expanded command palette and command line with fuzzy search, autocomplete, history and application-wide commands."
+      },
+      {
+        "type": "Added",
+        "description": "Natural language date navigation, including relative dates, week numbers and time expressions."
+      },
+      {
+        "type": "Added",
+        "description": "Configurable animations, drag sensitivity, snapping, tilt and optional haptic feedback."
+      },
+      {
+        "type": "Added",
+        "description": "What's new after updates."
+      },
+      {
+        "type": "Improved",
+        "description": "Calendar appearance, toolbar, typography and default settings."
+      },
+      {
+        "type": "Improved",
+        "description": "Event dragging and resizing across weeks, months and mini calendar dates."
+      },
+      {
+        "type": "Improved",
+        "description": "Calendar picker with account groups, calendar colors and search."
+      },
+      {
+        "type": "Improved",
+        "description": "Update notifications with download progress, release notes, retry and clearer error messages."
+      },
+      {
+        "type": "Fixed",
+        "description": "Calendar scrolling, cross-week dragging, selected date contrast and keyboard cursor positioning."
+      }
+    ]
+  },
+  {
+    "version": "0.2.7",
+    "date": "2026-12-25",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.7",
+    "entries": [
+      {
+        "type": "Improved",
+        "description": "Separate macOS downloads for Apple Silicon and Intel."
+      },
+      {
+        "type": "Improved",
+        "description": "Background patch updates with installation on quit."
+      },
+      {
+        "type": "Fixed",
+        "description": "Slow or stalled account disconnection."
+      },
+      {
+        "type": "Fixed",
+        "description": "Rendering glitches in Month view."
+      },
+      {
+        "type": "Fixed",
+        "description": "Unexpected date navigation when opening events."
+      },
+      {
+        "type": "Fixed",
+        "description": "Inconsistent calendar scrolling and snapping."
+      }
+    ]
+  },
+  {
+    "version": "0.2.6",
+    "date": "2026-12-21",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.6",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "`:new`, `:theme`, `:sync` and argument completion in the command line."
+      },
+      {
+        "type": "Added",
+        "description": "Settings to hide the status bar, keyboard cursor and scheduled time."
+      },
+      {
+        "type": "Added",
+        "description": "Shortcut search and a conflicting-shortcuts filter in Keyboard settings."
+      },
+      {
+        "type": "Added",
+        "description": "Event indicators in the mini calendar and scheduled time in the calendar toolbar."
+      },
+      {
+        "type": "Added",
+        "description": "Sidebar sections can be reordered by dragging, hidden and reset, and the Settings panel and its navigation can be resized."
+      },
+      {
+        "type": "Added",
+        "description": "Synchronization state in the sidebar footer and license texts in About."
+      },
+      {
+        "type": "Improved",
+        "description": "Redesigned Settings pages, account management and search."
+      },
+      {
+        "type": "Improved",
+        "description": "One Add account button for every provider, and Month view lists a day's events from \"more\"."
+      },
+      {
+        "type": "Improved",
+        "description": "Event search and the command palette are separate, each with its own shortcut."
+      },
+      {
+        "type": "Improved",
+        "description": "Sidebar search moved to the toolbar, and the timeline marks current and past events."
+      },
+      {
+        "type": "Improved",
+        "description": "The keyboard cursor starts at the current time, and Month view shows as many events as its rows fit."
+      },
+      {
+        "type": "Improved",
+        "description": "Redesigned light and dark appearance, event colors, calendar headers and all-day area."
+      },
+      {
+        "type": "Improved",
+        "description": "The animation setting can follow the system or be turned on or off."
+      },
+      {
+        "type": "Improved",
+        "description": "Smoother transitions across the sidebar, Settings and mini calendar."
+      },
+      {
+        "type": "Improved",
+        "description": "Reduced rendering overhead when switching workspace panels."
+      }
+    ]
+  },
+  {
+    "version": "0.2.5",
+    "date": "2026-12-20",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.5",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Standard and Vim keymaps with customizable shortcuts."
+      },
+      {
+        "type": "Added",
+        "description": "Calendar renaming and event moves between supported calendars."
+      },
+      {
+        "type": "Added",
+        "description": "Setting to move or resize a single repeating event without being asked."
+      },
+      {
+        "type": "Improved",
+        "description": "Google Calendar moves recover automatically when provider identity, permissions and event state can be verified."
+      },
+      {
+        "type": "Improved",
+        "description": "Independent changes to supported Google event fields can synchronize without a conflict when the original revision is known."
+      },
+      {
+        "type": "Improved",
+        "description": "Keyboard navigation, shortcut settings and confirmations."
+      },
+      {
+        "type": "Improved",
+        "description": "Drag-and-drop animations, short event readability and a compact choice for repeating events."
+      },
+      {
+        "type": "Fixed",
+        "description": "Calendar name synchronization with Google Calendar and CalDAV."
+      },
+      {
+        "type": "Fixed",
+        "description": "macOS application icon."
+      }
+    ]
+  },
+  {
+    "version": "0.2.4",
+    "date": "2026-12-18",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.4",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "CalDAV accounts on macOS with calendar synchronization and support for creating, editing, rescheduling and deleting one-time and repeating events. Invitations are shown read-only."
+      },
+      {
+        "type": "Improved",
+        "description": "Calendar events follow the pointer smoothly when dragged between days and time slots."
+      },
+      {
+        "type": "Fixed",
+        "description": "Synchronization conflicts can be reviewed while an account is waiting to be reconnected."
+      },
+      {
+        "type": "Fixed",
+        "description": "The event editor shows one calendar icon beside the calendar selector."
+      }
+    ]
+  },
+  {
+    "version": "0.2.3",
+    "date": "2026-12-16",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.3",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Context menus for events and empty calendar space, opened by right-click, Control-click, Shift+F10 or long press."
+      },
+      {
+        "type": "Fixed",
+        "description": "Copied events are pasted into their original calendar, and saving asks for another calendar when it cannot be written to."
+      },
+      {
+        "type": "Improved",
+        "description": "Sidebar resizing, panel switching and calendar navigation are smoother with large event collections."
+      },
+      {
+        "type": "Improved",
+        "description": "The Timeline scrolls smoothly with thousands of events and keeps its scroll position and keyboard focus."
+      },
+      {
+        "type": "Fixed",
+        "description": "Calendar shortcuts and gestures no longer fire while the sidebar is being resized, and Escape only cancels the resize."
+      },
+      {
+        "type": "Fixed",
+        "description": "Calendar interactions remain available while Settings is open on desktop."
+      },
+      {
+        "type": "Added",
+        "description": "Built-in themes in Settings > Appearance: Dracula, Catppuccin, Nord, Gruvbox, Solarized and Tokyo Night, each with light and dark variants that follow the color mode."
+      }
+    ]
+  },
+  {
+    "version": "0.2.2",
+    "date": "2026-12-15",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.2",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Global animation controls."
+      },
+      {
+        "type": "Added",
+        "description": "Event previews on hover and keyboard focus."
+      },
+      {
+        "type": "Improved",
+        "description": "Overlapping event layout in calendar views."
+      },
+      {
+        "type": "Improved",
+        "description": "Interactive stacking of overlapping calendar events."
+      },
+      {
+        "type": "Fixed",
+        "description": "Editing events in writable Google calendars."
+      },
+      {
+        "type": "Fixed",
+        "description": "Changes to a Google event with an unresolved conflict wait for the resolution instead of overwriting Google."
+      },
+      {
+        "type": "Fixed",
+        "description": "Google events without a title stay untitled when edited, and titles can be cleared."
+      },
+      {
+        "type": "Fixed",
+        "description": "An interrupted event creation no longer appears twice or overwrites a newer change made in Google."
+      },
+      {
+        "type": "Fixed",
+        "description": "Google sign-in problems ask to reconnect or explain the rejected configuration."
+      },
+      {
+        "type": "Fixed",
+        "description": "Calendars with long, unusual or very many events synchronize, and one unreadable event no longer blocks the rest."
+      },
+      {
+        "type": "Fixed",
+        "description": "Accounts with failing calendars are no longer shown as fully connected."
+      },
+      {
+        "type": "Added",
+        "description": "Repeating events in Google calendars can be created, and edited or deleted for one or all events."
+      },
+      {
+        "type": "Added",
+        "description": "The repeat rule of a Google series can be changed for all events, and existing Google events can be made to repeat."
+      },
+      {
+        "type": "Added",
+        "description": "Supported Google series changes made offline are shown before they are sent, including in Search and the Timeline, with their synchronization state."
+      },
+      {
+        "type": "Added",
+        "description": "Single occurrences of a Google series that has not been sent yet can be edited or deleted."
+      },
+      {
+        "type": "Added",
+        "description": "Accounts report failed and partly applied changes, and Sync now tries them again."
+      },
+      {
+        "type": "Fixed",
+        "description": "A second copy of the app no longer opens the same data."
+      },
+      {
+        "type": "Improved",
+        "description": "Edits to Google events change only the edited properties."
+      },
+      {
+        "type": "Fixed",
+        "description": "Google Calendar conflict resolution preserves queued recurrence changes and refuses unsafe series operations."
+      },
+      {
+        "type": "Improved",
+        "description": "Changes to this and following Google Calendar events are temporarily unavailable while concurrent exception changes cannot be protected safely."
+      }
+    ]
+  },
+  {
+    "version": "0.2.1",
+    "date": null,
+    "url": null,
+    "entries": [
+      {
+        "type": "Improved",
+        "description": "Redesigned settings with integrated keyboard shortcuts."
+      },
+      {
+        "type": "Added",
+        "description": "Interface font selection."
+      },
+      {
+        "type": "Added",
+        "description": "Launch at login and optional session and window restoration."
+      },
+      {
+        "type": "Added",
+        "description": "Additional date formats."
+      },
+      {
+        "type": "Fixed",
+        "description": "Keyboard shortcut conflicts in settings."
+      }
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-12-12",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.0",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Recurring event occurrences appear in every calendar view and the Timeline with a repeat icon, and open details."
+      },
+      {
+        "type": "Added",
+        "description": "Recurring events can be created in the event editor for local calendars, with daily, weekly, monthly and yearly repeats, custom intervals and end conditions, and readable repeat descriptions in event details."
+      },
+      {
+        "type": "Added",
+        "description": "Recurring events can be edited, moved, resized or deleted for one event, this and following events, or all events, with a scope selector that keeps your changes when cancelled."
+      },
+      {
+        "type": "Added",
+        "description": "Sidebar navigation tooltips with keyboard shortcuts and a shortcut to open the Calendar panel."
+      },
+      {
+        "type": "Improved",
+        "description": "The calendar grid loads events by visible period."
+      },
+      {
+        "type": "Improved",
+        "description": "Calendar synchronization preserves queued changes across provider schema upgrades."
+      },
+      {
+        "type": "Fixed",
+        "description": "Calendar synchronization recovers databases with an incomplete provider schema without losing accounts, events or queued changes."
+      },
+      {
+        "type": "Fixed",
+        "description": "Calendar month headings and keyboard navigation after continuous scrolling."
+      }
+    ]
+  },
+  {
+    "version": "0.1.10",
+    "date": null,
+    "url": null,
+    "entries": [
+      {
+        "type": "Improved",
+        "description": "Reproducible CI preflight and release build validation."
+      },
+      {
+        "type": "Added",
+        "description": "Continuous horizontal calendar navigation with optional period snapping."
+      },
+      {
+        "type": "Added",
+        "description": "Configurable time-grid or semantic pinch zoom and ISO week-number display."
+      },
+      {
+        "type": "Added",
+        "description": "Swipe and wheel month navigation in mini calendars."
+      },
+      {
+        "type": "Added",
+        "description": "Vim-style keyboard hints for selecting visible calendar events."
+      },
+      {
+        "type": "Improved",
+        "description": "Contextual calendar shortcuts, event focus navigation, and event editor and delete confirmation keyboard shortcuts."
+      },
+      {
+        "type": "Improved",
+        "description": "Continuous multi-day and all-day event bars, viewport tracking, and responsive timed events."
+      }
+    ]
+  },
+  {
+    "version": "0.1.9",
+    "date": null,
+    "url": null,
+    "entries": [
+      {
+        "type": "Added",
+        "description": "MIT license and bundled third-party license notices."
+      },
+      {
+        "type": "Added",
+        "description": "Homebrew distribution and automated cask updates."
+      },
+      {
+        "type": "Added",
+        "description": "Automated dependency license checks."
+      },
+      {
+        "type": "Improved",
+        "description": "Application branding and platform icons."
+      },
+      {
+        "type": "Improved",
+        "description": "Release artifact validation and build reproducibility."
+      },
+      {
+        "type": "Improved",
+        "description": "Project and development documentation."
+      }
+    ]
+  },
+  {
+    "version": "0.1.8",
+    "date": "2026-12-09",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.1.8",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Global search for calendar events and application commands."
+      },
+      {
+        "type": "Added",
+        "description": "Command palette with Cmd+K and Ctrl+K shortcuts, keyboard navigation, and toolbar access."
+      },
+      {
+        "type": "Added",
+        "description": "Search across all local and synchronized calendars, including hidden calendars."
+      },
+      {
+        "type": "Improved",
+        "description": "Focus management and keyboard isolation when switching between application surfaces."
+      }
+    ]
+  },
+  {
+    "version": "0.1.7",
+    "date": null,
+    "url": null,
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Vim navigation and command-line editing for events, including all-day toggling and `:w`, `:q`, `:wq`, and `:q!` commands."
+      },
+      {
+        "type": "Added",
+        "description": "Searchable keyboard shortcuts with contextual status bar hints."
+      },
+      {
+        "type": "Improved",
+        "description": "Keyboard-accessible date and time entry, grouped calendar selection, and event editor focus behavior."
+      },
+      {
+        "type": "Improved",
+        "description": "macOS window layout with an integrated title bar and resizable, collapsible sidebar."
+      },
+      {
+        "type": "Fixed",
+        "description": "Calendar selection persistence when creating all-day events."
+      }
+    ]
+  },
+  {
+    "version": "0.1.6",
+    "date": null,
+    "url": null,
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Google Calendar integration with automatic two-way synchronization."
+      },
+      {
+        "type": "Added",
+        "description": "Multiple Google accounts with account management in Settings."
+      },
+      {
+        "type": "Added",
+        "description": "Calendar management with custom colors, visibility controls, and default calendar selection."
+      },
+      {
+        "type": "Added",
+        "description": "Conflict review and resolution for Google Calendar events."
+      },
+      {
+        "type": "Improved",
+        "description": "Calendar sidebar with collapsible account groups."
+      },
+      {
+        "type": "Improved",
+        "description": "Event colors, editing previews, and time selection."
+      },
+      {
+        "type": "Improved",
+        "description": "Calendar view persistence across application restarts."
+      }
+    ]
+  },
+  {
+    "version": "0.1.5",
+    "date": null,
+    "url": null,
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Automatic patch updates on macOS, with approval for minor and major updates."
+      },
+      {
+        "type": "Added",
+        "description": "Configurable date formats, with DD.MM.YYYY as the default."
+      },
+      {
+        "type": "Added",
+        "description": "In-app changelog and release notes for updates."
+      }
+    ]
+  },
+  {
+    "version": "0.1.4",
+    "date": null,
+    "url": null,
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Persistent settings for appearance, calendar, and keyboard behavior."
+      },
+      {
+        "type": "Added",
+        "description": "Native application menu and keyboard shortcuts, including Vim navigation and command line."
+      },
+      {
+        "type": "Added",
+        "description": "Resizable sidebar and configurable visible calendar hours."
+      },
+      {
+        "type": "Improved",
+        "description": "Event editing and popover positioning."
+      }
+    ]
+  },
+  {
+    "version": "0.1.2",
+    "date": null,
+    "url": null,
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Local SQLite event storage."
+      },
+      {
+        "type": "Added",
+        "description": "Multi-day event creation, editing, and rescheduling."
+      },
+      {
+        "type": "Improved",
+        "description": "Calendar layout for iPad landscape."
+      }
+    ]
+  },
+  {
+    "version": "0.1.1",
+    "date": null,
+    "url": null,
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Calendar views and event creation, editing, and deletion."
+      }
+    ]
+  }
+]

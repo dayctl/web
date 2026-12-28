@@ -1,0 +1,117 @@
+.demo-days {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .demo-days:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    padding: 0 var(--space-2) var(--space-2);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .demo-days button {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-height: 3.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .demo-days span {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+  }
+
+  .demo-days b {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-weight: var(--weight-medium);
+  }
+
+  .demo-days [aria-current] b {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .demo-days button::after {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    content: "";
+  }
+
+  .demo-days .busy::after {
+    background: var(--color-muted);
+  }
+
+  .demo-surface {
+    --slot: 0.875rem;
+    height: auto;
+  }
+
+  .demo-day-name,
+  .demo-corner,
+  .demo .views [data-value="week"],
+  .demo [data-full],
+  .demo-status-hints,
+  .demo [data-status] {
+    display: none;
+  }
+
+  .demo-grid.demo-day {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .demo-column .demo-event {
+    font-size: var(--text-sm);
+  }
+
+  .demo-toolbar {
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .demo-heading {
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .demo-toolbar {
+    justify-content: center;
+  }
+
+  .demo .views::before {
+    width: calc((100% - 6px) / 2);
+  }
+
+  .demo .views:has(label:nth-of-type(3) :checked) {
+    --index: 1;
+  }
+
+  .demo-status {
+    justify-content: space-between;
+  }
+
+  .demo-month {
+    grid-template-rows: auto repeat(6, minmax(3.25rem, 1fr));
+  }
+
+  .demo-month .demo-event {
+    height: 4px;
+    padding: 0;
+    border: 0;
+    background: var(--tone);
+  }
+
+  .demo-month .demo-event * {
+    display: none;
+  }
+}

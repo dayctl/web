@@ -1,0 +1,41 @@
+---
+interface Props {
+  releases: readonly { version: string; date?: string | null }[];
+  latest?: string;
+}
+
+const { releases, latest } = Astro.props;
+const short = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+---
+
+<nav class="versions sidebar" aria-label="Versions">
+  <details open>
+    <summary>
+      Version <span data-current>{releases[0]?.version}</span>
+    </summary>
+    <ul>
+      {releases.map((item, index) => (
+        <li>
+          <a
+            class="sidebar-item"
+            href={`#v${item.version}`}
+            data-version={item.version}
+            aria-current={index === 0 ? "true" : undefined}
+          >
+            {item.version}
+            {item.version === latest && <b>Latest</b>}
+            {item.date && <span>{short.format(new Date(item.date))}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+</nav>
+
+<script>
+  import "./versions";
+</script>

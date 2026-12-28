@@ -1,0 +1,67 @@
+---
+import Icon from "../ui/Icon.astro";
+import Segmented from "../ui/Segmented.astro";
+
+const views = [
+  { value: "day", label: "Day" },
+  { value: "week", label: "Week" },
+  { value: "month", label: "Month" },
+];
+---
+
+<div class="demo-toolbar">
+  <div class="demo-heading">
+    <strong class="demo-title" data-title>
+      Calendar
+    </strong>
+    <span data-meta></span>
+  </div>
+  <div class="demo-group">
+    <button
+      type="button"
+      class="button compact icon"
+      data-action="prevPeriod"
+      aria-label="Previous period"
+    >
+      <Icon name="left" />
+    </button>
+    <button type="button" class="button compact" data-action="today">
+      Today
+    </button>
+    <button
+      type="button"
+      class="button compact icon"
+      data-action="nextPeriod"
+      aria-label="Next period"
+    >
+      <Icon name="right" />
+    </button>
+  </div>
+  <Segmented name="view" label="View" options={views} class="views" />
+  <div class="demo-group">
+    <button
+      type="button"
+      class="button compact icon"
+      data-action="palette"
+      aria-label="Command palette"
+      title="Command palette (⌘K)"
+    >
+      <Icon name="search" />
+    </button>
+    <button
+      type="button"
+      class="button compact icon"
+      data-action="new"
+      aria-label="New event"
+      title="New event"
+    >
+      <Icon name="plus" />
+    </button>
+    <button type="button" class="button compact icon" data-appearance aria-label="Appearance">
+      <Icon name="appearance" />
+    </button>
+    <button type="button" class="button compact icon" data-full aria-label="Full screen">
+      <Icon name="full" />
+    </button>
+  </div>
+</div>

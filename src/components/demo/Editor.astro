@@ -1,0 +1,65 @@
+---
+import EditorRow from "./EditorRow.astro";
+import Picker from "./Picker.astro";
+---
+
+<dialog class="demo-dialog editor" data-editor aria-label="Event">
+  <form method="dialog" novalidate>
+    <input
+      name="title"
+      class="editor-title"
+      placeholder="Event title"
+      aria-label="Event title"
+      maxlength="80"
+      autocomplete="off"
+    />
+    <EditorRow icon="calendar">
+      <Picker name="calendar" label="Calendar" />
+    </EditorRow>
+    <div data-timed>
+      <EditorRow icon="clock">
+        <Picker name="start" label="Starts time" />
+        <span aria-hidden="true">→</span>
+        <Picker name="end" label="Ends time" />
+      </EditorRow>
+    </div>
+    <EditorRow icon="calendar">
+      <Picker name="date" label="Starts date" />
+      <span aria-hidden="true">→</span>
+      <Picker name="until" label="Ends date" />
+    </EditorRow>
+    <label class="editor-switch">
+      All day
+      <input type="checkbox" role="switch" name="allDay" />
+    </label>
+    <EditorRow icon="bell">
+      <Picker name="reminder" label="Reminder" />
+    </EditorRow>
+    <EditorRow icon="pin">
+      <input
+        name="location"
+        placeholder="Add location"
+        aria-label="Location"
+        maxlength="120"
+        autocomplete="off"
+      />
+    </EditorRow>
+    <EditorRow icon="lines">
+      <textarea
+        name="notes"
+        placeholder="Add description"
+        aria-label="Description"
+        rows="2"
+        maxlength="500"
+      ></textarea>
+    </EditorRow>
+    <footer>
+      <button type="button" class="button compact quiet" data-cancel>
+        Cancel <kbd>Esc</kbd>
+      </button>
+      <button type="submit" class="button compact accent">
+        <span data-save>Create event</span> <kbd>⌘ ↵</kbd>
+      </button>
+    </footer>
+  </form>
+</dialog>

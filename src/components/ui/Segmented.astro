@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import "./segmented.css";
+
+interface Props {
+  name: string;
+  label: string;
+  options: readonly { value: string; label: string; icon?: "sun" | "moon" }[];
+  value?: string;
+  class?: string;
+}
+
+const { name, label, options, value, class: extra } = Astro.props;
+---
+
+<fieldset class:list={["segmented", extra]} style={`--count: ${options.length}`}>
+  <legend class="visually-hidden">{label}</legend>
+  {options.map((option) => (
+    <label data-value={option.value} title={option.icon && option.label}>
+      <input
+        class="visually-hidden"
+        type="radio"
+        name={name}
+        value={option.value}
+        checked={option.value === value}
+      />
+      {option.icon && <Icon name={option.icon} />}
+      <span class:list={{ "visually-hidden": option.icon }}>{option.label}</span>
+    </label>
+  ))}
+</fieldset>

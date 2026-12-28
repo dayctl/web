@@ -1,0 +1,180 @@
+.site-header {
+  position: sticky;
+  top: var(--space-3);
+  z-index: 20;
+  margin-top: var(--space-3);
+  pointer-events: none;
+  view-transition-name: site-header;
+}
+
+.site-header-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding-inline: var(--space-4) var(--space-3);
+  border-radius: var(--radius-window);
+  background: color-mix(in srgb, var(--color-background) 72%, transparent);
+  box-shadow: var(--shadow-float);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  pointer-events: auto;
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header-inner {
+    animation: header-lift linear both;
+    animation-timeline: scroll();
+    animation-range: 0 6rem;
+  }
+}
+
+@keyframes header-lift {
+  from {
+    background: color-mix(in srgb, var(--color-background) 40%, transparent);
+  }
+}
+
+.site-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.05em;
+}
+
+.site-header-brand img {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.site-header-brand:hover img {
+  transform: rotate(-5deg);
+}
+
+.site-header-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  position: static;
+  inset: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: inherit;
+}
+
+.site-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.site-header-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-compact);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.site-header-nav a:hover,
+.site-header-nav a[aria-current] {
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+.site-header-toggle {
+  display: none;
+  place-content: center;
+  gap: 5px;
+  width: var(--control-compact);
+  height: var(--control-compact);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.site-header-toggle span {
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.site-header-inner:has(.site-header-menu:popover-open) .site-header-toggle span:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.site-header-inner:has(.site-header-menu:popover-open) .site-header-toggle span:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+@media (max-width: 56rem) {
+  .site-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--space-2);
+    padding-inline: var(--space-3) var(--space-2);
+  }
+
+  .site-header-toggle {
+    display: grid;
+  }
+
+  .site-header-menu {
+    display: none;
+    position: fixed;
+    inset: var(--header-height) var(--page-gutter) auto;
+    width: auto;
+    padding: var(--space-5);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-background);
+    box-shadow: 0 16px 48px rgb(0 0 0 / 10%);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      display var(--duration-base) allow-discrete,
+      overlay var(--duration-base) allow-discrete;
+  }
+
+  .site-header-menu:popover-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .site-header-menu:popover-open {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .site-header-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    width: 100%;
+  }
+}

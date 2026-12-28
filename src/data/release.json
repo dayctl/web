@@ -1,0 +1,56 @@
+{
+  "version": "0.2.9",
+  "date": "2026-12-27",
+  "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.9",
+  "minimumMacOS": "10.13",
+  "downloads": {
+    "arm64": {
+      "name": "dayctl_0.2.9_aarch64.dmg",
+      "url": "https://github.com/dayctl/dayctl/releases/download/v0.2.9/dayctl_0.2.9_aarch64.dmg",
+      "size": 6532690
+    },
+    "x64": {
+      "name": "dayctl_0.2.9_x64.dmg",
+      "url": "https://github.com/dayctl/dayctl/releases/download/v0.2.9/dayctl_0.2.9_x64.dmg",
+      "size": 7189960
+    }
+  },
+  "unreleased": [
+    {
+      "type": "Added",
+      "description": "Read-only Outlook calendar support."
+    },
+    {
+      "type": "Added",
+      "description": "CalDAV support for iCloud, Nextcloud, Fastmail and Radicale."
+    },
+    {
+      "type": "Added",
+      "description": "Calendar subscriptions via ICS."
+    },
+    {
+      "type": "Added",
+      "description": "Calendar sharing, permissions and event invitations."
+    },
+    {
+      "type": "Added",
+      "description": "Calendar groups and drag-and-drop ordering."
+    },
+    {
+      "type": "Added",
+      "description": "Calendar import and export."
+    },
+    {
+      "type": "Improved",
+      "description": "Calendar setup and provider icons."
+    },
+    {
+      "type": "Improved",
+      "description": "Calendar synchronization and account management."
+    },
+    {
+      "type": "Improved",
+      "description": "Accessibility and keyboard navigation."
+    }
+  ]
+}

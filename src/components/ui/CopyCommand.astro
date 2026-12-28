@@ -1,0 +1,32 @@
+---
+import Icon from "./Icon.astro";
+import "./copy.css";
+
+interface Props {
+  command: string;
+}
+
+const { command } = Astro.props;
+---
+
+<div class="command">
+  <code>{command}</code>
+  <button
+    type="button"
+    class="button compact icon quiet copy-button"
+    data-copy={command}
+    aria-label={`Copy ${command}`}
+  >
+    <span class="copy-idle">
+      <Icon name="copy" />
+    </span>
+    <span class="copy-done">
+      <Icon name="check" />
+    </span>
+  </button>
+  <span class="copy-status" role="status"></span>
+</div>
+
+<script>
+  import "./copy";
+</script>

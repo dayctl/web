@@ -1,0 +1,165 @@
+.demo-dock {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  padding-inline: var(--space-2);
+  color: var(--color-foreground);
+  font-size: var(--text-sm);
+}
+
+.demo-themes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.demo-themes legend {
+  width: 100%;
+  margin-bottom: var(--space-3);
+  text-align: center;
+  font-weight: var(--weight-semibold);
+}
+
+.demo-themes label {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.demo-swatch {
+  position: relative;
+  width: 4.5rem;
+  height: 3rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, var(--side) 1.25rem, var(--bg) 1.25rem);
+  box-shadow: 0 0 0 1px rgb(127 127 127 / 30%);
+  transition:
+    translate var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.demo-swatch i {
+  position: absolute;
+  top: 0.625rem;
+  left: 1.625rem;
+  width: 0.75rem;
+  height: 1.25rem;
+  border-radius: 2px;
+  background: var(--a);
+}
+
+.demo-swatch i + i {
+  top: 1.25rem;
+  left: 2.625rem;
+  height: 1.375rem;
+  background: var(--b);
+}
+
+.demo-swatch i + i + i {
+  top: 0.5rem;
+  left: 3.625rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.demo-themes label:hover .demo-swatch {
+  translate: 0 -2px;
+}
+
+.demo-themes input:checked + .demo-swatch {
+  box-shadow:
+    0 0 0 2px var(--color-background),
+    0 0 0 4px var(--color-accent);
+}
+
+.demo-themes input:checked ~ * {
+  font-weight: var(--weight-semibold);
+}
+
+.demo-themes input:focus-visible + .demo-swatch {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.demo-dock-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.demo-accents {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: var(--control-compact);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.demo-accents input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--dot, var(--t-accent, #f5bf42));
+  cursor: pointer;
+  transition: scale var(--duration-fast) var(--ease-out);
+}
+
+.demo-accents input:hover {
+  scale: 1.15;
+}
+
+.demo-accents input:checked {
+  box-shadow:
+    0 0 0 2px var(--color-background),
+    0 0 0 4px currentColor;
+}
+
+@media (max-width: 40rem) {
+  .demo-themes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-inline-size: 0;
+    justify-items: center;
+    width: 100%;
+  }
+
+  .demo-themes legend {
+    float: left;
+    grid-column: 1 / -1;
+  }
+
+  .demo-themes label {
+    justify-self: stretch;
+  }
+
+  .demo-swatch {
+    width: 100%;
+    max-width: 4.5rem;
+  }
+
+  .demo-accents {
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  .demo-accents input {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}

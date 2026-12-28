@@ -1,0 +1,14 @@
+---
+interface Props {
+  href: string;
+  size?: "compact" | "regular" | "large";
+  variant?: "accent" | "neutral" | "quiet";
+  current?: "page";
+}
+
+const { href, size = "regular", variant = "accent", current } = Astro.props;
+---
+
+<a class:list={["button", size, variant]} href={href} aria-current={current}>
+  <slot />
+</a>
