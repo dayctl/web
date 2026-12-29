@@ -1,18 +1,18 @@
 {
-  "version": "0.2.10",
+  "version": "0.3.0",
   "date": "2026-12-29",
-  "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.10",
+  "url": "https://github.com/dayctl/dayctl/releases/tag/v0.3.0",
   "minimumMacOS": "10.13",
   "downloads": {
     "arm64": {
-      "name": "dayctl_0.2.10_aarch64.dmg",
-      "url": "https://github.com/dayctl/dayctl/releases/download/v0.2.10/dayctl_0.2.10_aarch64.dmg",
-      "size": 6957093
+      "name": "dayctl_0.3.0_aarch64.dmg",
+      "url": "https://github.com/dayctl/dayctl/releases/download/v0.3.0/dayctl_0.3.0_aarch64.dmg",
+      "size": 7087020
     },
     "x64": {
-      "name": "dayctl_0.2.10_x64.dmg",
-      "url": "https://github.com/dayctl/dayctl/releases/download/v0.2.10/dayctl_0.2.10_x64.dmg",
-      "size": 7681004
+      "name": "dayctl_0.3.0_x64.dmg",
+      "url": "https://github.com/dayctl/dayctl/releases/download/v0.3.0/dayctl_0.3.0_x64.dmg",
+      "size": 7831581
     }
   },
   "unreleased": []

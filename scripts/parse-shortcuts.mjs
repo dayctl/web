@@ -3,11 +3,15 @@ const CATEGORIES = {
   "Calendar views": "Calendar views",
   Events: "Events",
   Selection: "Selection",
+  Tasks: "Tasks",
+  "Moving between regions": "Regions",
+  "Search, palette and command line": "Search and commands",
   "Settings and interface": "Application controls",
 };
 
 const SHARED_CATEGORIES = {
   "Search events": "Search",
+  "Search tasks": "Search",
   "Command palette": "Command palette",
   "Command line": "Command line",
   "Keyboard shortcuts help": "Application controls",

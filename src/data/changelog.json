@@ -1,5 +1,60 @@
 [
   {
+    "version": "0.3.0",
+    "date": "2026-12-29",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.3.0",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Tasks workspace with Inbox, Today, Upcoming, Anytime, Someday and Completed views, lists, tags, priorities, due dates, estimates and subtasks."
+      },
+      {
+        "type": "Added",
+        "description": "List, Details and Planning layouts for tasks, with grouping, sorting and filters."
+      },
+      {
+        "type": "Added",
+        "description": "Typing `@list`, `#tag`, `!priority` or `^date` while adding a task, with suggestions."
+      },
+      {
+        "type": "Added",
+        "description": "Markdown notes for tasks."
+      },
+      {
+        "type": "Added",
+        "description": "Time blocks: drag a task into the calendar or place it with the calendar cursor, then move, resize or complete it there."
+      },
+      {
+        "type": "Added",
+        "description": "Task shortcuts for the Standard and Vim keymaps, task commands, and tasks in search and the command palette."
+      },
+      {
+        "type": "Added",
+        "description": "Vim navigation between sidebar sections, the main area and details, with the next keys shown in the status bar."
+      },
+      {
+        "type": "Added",
+        "description": "Task settings, and workspace settings for the startup workspace, workspace order and sidebar sections."
+      },
+      {
+        "type": "Improved",
+        "description": "Sidebar customization is in Workspace settings and the section menus instead of the sidebar footer."
+      },
+      {
+        "type": "Improved",
+        "description": "dayctl saves a copy of the database before upgrading it."
+      },
+      {
+        "type": "Fixed",
+        "description": "Escape not closing the command line after switching to another app and back."
+      },
+      {
+        "type": "Fixed",
+        "description": "The window buttons covering the toolbar title when the sidebar is on the right."
+      }
+    ]
+  },
+  {
     "version": "0.2.10",
     "date": "2026-12-29",
     "url": "https://github.com/dayctl/dayctl/releases/tag/v0.2.10",

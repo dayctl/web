@@ -1,5 +1,5 @@
 {
-  "version": "0.2.10",
+  "version": "0.3.0",
   "shortcuts": [
     {
       "category": "Navigation",
@@ -140,8 +140,254 @@
       "vim": "`a` or `Enter`"
     },
     {
-      "category": "Search",
-      "action": "Search events",
+      "category": "Tasks",
+      "action": "Open Tasks",
+      "standard": "`Mod+2`",
+      "vim": "`Mod+2`"
+    },
+    {
+      "category": "Tasks",
+      "action": "New task in Inbox, from anywhere",
+      "standard": "`Mod+Shift+N`",
+      "vim": "`Mod+Shift+N`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Next / previous task",
+      "standard": "`↓` / `↑`",
+      "vim": "`j` / `k`"
+    },
+    {
+      "category": "Tasks",
+      "action": "First / last task",
+      "standard": "`Home` / `End`",
+      "vim": "`gg` / `G`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Show / hide subtasks",
+      "standard": "`→` / `←`",
+      "vim": "`l` / `h`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Extend the selection",
+      "standard": "`Shift+↓` / `Shift+↑`",
+      "vim": "`v`, then `j` / `k`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Select all",
+      "standard": "`Mod+A`",
+      "vim": "`V`"
+    },
+    {
+      "category": "Tasks",
+      "action": "New task / new subtask",
+      "standard": "`Mod+N` / `Mod+Shift+Enter`",
+      "vim": "`a` / `A`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Open details / edit the title",
+      "standard": "`Enter` / `Mod+E`",
+      "vim": "`Enter` / `e`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Toggle the details panel",
+      "standard": "`Mod+I`",
+      "vim": "`i`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Complete or reopen",
+      "standard": "`Space`",
+      "vim": "`Space`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Delete",
+      "standard": "`Delete` / `Backspace`",
+      "vim": "`x`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Duplicate",
+      "standard": "`Mod+D`",
+      "vim": "`yy`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Move to a list",
+      "standard": "`Mod+Shift+L`",
+      "vim": "`m`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Move up / down",
+      "standard": "`Alt+↑` / `Alt+↓`",
+      "vim": "`K` / `J`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Priority: none, low, medium, high",
+      "standard": "`0` `1` `2` `3`",
+      "vim": "`p0` `p1` `p2` `p3`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Set the due date",
+      "standard": "`Mod+Shift+D`",
+      "vim": "`d`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Schedule for a date or time",
+      "standard": "`Mod+Shift+S`",
+      "vim": "`s`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Schedule for today",
+      "standard": "`Mod+T`",
+      "vim": "`t`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Move to Someday",
+      "standard": "`Mod+Shift+O`",
+      "vim": "`S`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Add or remove a tag",
+      "standard": "`Mod+Shift+T`",
+      "vim": "`T`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Filter the view",
+      "standard": "`Mod+F`",
+      "vim": "`f`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Next / previous view or list",
+      "standard": "`Page Down` / `Page Up`",
+      "vim": "`]` / `[`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Inbox, Today, Upcoming",
+      "standard": "`Mod+Alt+1`, `2`, `3`",
+      "vim": "`gi`, `gt`, `gu`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Anytime, Someday, Completed",
+      "standard": "`Mod+Alt+4`, `5`, `6`",
+      "vim": "`ga`, `gs`, `gc`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Undo",
+      "standard": "`Mod+Z`",
+      "vim": "`u`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Place a chosen task at the cursor or selection",
+      "standard": "`Mod+Shift+S`",
+      "vim": "`s`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Move the selected time block with the cursor",
+      "standard": "`Mod+Shift+P`",
+      "vim": "`P`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Go to the tasks in the sidebar",
+      "standard": "`Mod+Shift+T`",
+      "vim": "`gt`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Complete the task of a time block",
+      "standard": "`Space`",
+      "vim": "`Space`"
+    },
+    {
+      "category": "Tasks",
+      "action": "Remove a time block, keep the task",
+      "standard": "`Delete`",
+      "vim": "`x`"
+    },
+    {
+      "category": "Regions",
+      "action": "Calendar / Tasks / Settings",
+      "standard": "`Mod+1` `2` `,`",
+      "vim": "`Mod+1` `2` `,`"
+    },
+    {
+      "category": "Regions",
+      "action": "Next workspace",
+      "standard": "",
+      "vim": "`gw`"
+    },
+    {
+      "category": "Regions",
+      "action": "Next / previous region",
+      "standard": "`F6` `Shift+F6`",
+      "vim": "`F6` `Shift+F6`"
+    },
+    {
+      "category": "Regions",
+      "action": "Tasks: Views, Lists, Tags",
+      "standard": "",
+      "vim": "`gv` `gl` `g#`"
+    },
+    {
+      "category": "Regions",
+      "action": "Tasks: details",
+      "standard": "",
+      "vim": "`gd`"
+    },
+    {
+      "category": "Regions",
+      "action": "Tasks: search tags",
+      "standard": "",
+      "vim": "`g/`"
+    },
+    {
+      "category": "Regions",
+      "action": "Calendar: small calendar",
+      "standard": "",
+      "vim": "`gm`"
+    },
+    {
+      "category": "Regions",
+      "action": "Calendar: Timeline, Calendars",
+      "standard": "",
+      "vim": "`gl` `gc`"
+    },
+    {
+      "category": "Regions",
+      "action": "Move in a section",
+      "standard": "`↓` `↑`",
+      "vim": "`j` `k` `gg` `G`"
+    },
+    {
+      "category": "Regions",
+      "action": "Open the row / return to the main region",
+      "standard": "`Enter` `Escape`",
+      "vim": "`Enter` `Escape`"
+    },
+    {
+      "category": "Search and commands",
+      "action": "Search events and tasks",
       "standard": "`Mod+Shift+F`",
       "vim": "`Mod+Shift+F`"
     },
@@ -177,12 +423,6 @@
     },
     {
       "category": "Application controls",
-      "action": "Open a calendar window",
-      "standard": "`Mod+1`",
-      "vim": "`Mod+1`"
-    },
-    {
-      "category": "Application controls",
       "action": "Toggle the sidebar",
       "standard": "`Mod+B`",
       "vim": "`b`"
@@ -213,7 +453,7 @@
     },
     {
       "usage": "`:find [words]` (`:search`)",
-      "action": "Search events"
+      "action": "Search events and tasks"
     },
     {
       "usage": "`:open`, `:edit`, `:duplicate`, `:copy`, `:paste`",
@@ -234,6 +474,54 @@
     {
       "usage": "`:undo`",
       "action": "Undo the last reschedule"
+    },
+    {
+      "usage": "`:tasks [view or list]`",
+      "action": "Open Tasks"
+    },
+    {
+      "usage": "`:task new [title]`, `:task inbox <title>`, `:task subtask`",
+      "action": "Create a task"
+    },
+    {
+      "usage": "`:task open`, `edit`, `done`, `duplicate`, `delete`, `undo`",
+      "action": "Act on the selected task"
+    },
+    {
+      "usage": "`:task due <date or none>`",
+      "action": "Set the due date"
+    },
+    {
+      "usage": "`:task schedule <date, time or none>`, `:task someday`",
+      "action": "Plan the task"
+    },
+    {
+      "usage": "`:task move <list>`, `:task tag <tag>`, `:task priority <level>`",
+      "action": "Organize the task"
+    },
+    {
+      "usage": "`:task estimate <duration or none>`",
+      "action": "Set an estimate such as `45m`"
+    },
+    {
+      "usage": "`:task plan`",
+      "action": "Place the selected task with the calendar cursor"
+    },
+    {
+      "usage": "`:task sidebar`",
+      "action": "Go to the tasks in the calendar sidebar"
+    },
+    {
+      "usage": "`:task place <task>`",
+      "action": "Place a task at the calendar cursor"
+    },
+    {
+      "usage": "`:task filter`, `:task sort <order>`, `:task details`",
+      "action": "Change the list"
+    },
+    {
+      "usage": "`:list new <name>`",
+      "action": "Create a list"
     },
     {
       "usage": "`:calendar list` (`:calendars`)",
