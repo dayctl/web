@@ -1,23 +1,64 @@
 ---
-import "./feature.css";
-
 interface Props {
   title: string;
   text: string;
-  tone: "yellow" | "purple" | "blue" | "green";
+  id?: string;
   flip?: boolean;
 }
 
-const { title, text, tone, flip = false } = Astro.props;
+const { title, text, id, flip = false } = Astro.props;
 ---
 
-<section class:list={["feature", "container", { flip }]} data-reveal>
+<section class:list={["feature", "container", { flip }]} id={id}>
   <div class="feature-text">
     <h2>{title}</h2>
     <p class="lead">{text}</p>
+    <slot name="details" />
     <slot name="link" />
   </div>
-  <div class:list={["feature-art", tone]}>
+  <div class="feature-art">
     <slot />
   </div>
 </section>
+
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .feature-text {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  }
+
+  .feature-art {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    justify-items: center;
+    min-width: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .feature {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+
+    .flip {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .flip .feature-art {
+      order: -1;
+    }
+  }
+</style>

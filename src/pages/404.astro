@@ -1,0 +1,18 @@
+---
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { sitePath } from "../links";
+---
+
+<BaseLayout title="Page not found | dayctl" description="This page does not exist." noindex>
+  <div class="container page-head">
+    <h1>There is nothing at this address.</h1>
+    <p class="lead">The page may have moved. Start again from the homepage or the documentation.</p>
+    <p class="link-row">
+      <ButtonLink href={sitePath("/")}>Go to the homepage</ButtonLink>
+      <ButtonLink href={sitePath("/docs/")} variant="neutral">
+        Open the documentation
+      </ButtonLink>
+    </p>
+  </div>
+</BaseLayout>

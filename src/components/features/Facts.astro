@@ -1,0 +1,42 @@
+---
+interface Props {
+  items: readonly { title: string; text: string }[];
+  label: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<section class="facts container">
+  <h2 class="visually-hidden">{label}</h2>
+  {items.map((item) => (
+    <div>
+      <h3>{item.title}</h3>
+      <p>{item.text}</p>
+    </div>
+  ))}
+</section>
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-6) var(--space-7);
+  }
+
+  div {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  p {
+    max-width: 26rem;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+</style>

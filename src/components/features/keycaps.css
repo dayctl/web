@@ -1,47 +1,70 @@
 .keycaps {
+  --slot-height: clamp(1.75rem, 3vw, 2.5rem);
+
   display: grid;
   justify-items: center;
   gap: var(--space-4);
-  width: min(36rem, 100%);
-  border-radius: var(--radius-panel);
+  width: 100%;
 }
 
 .keycaps-grid {
   position: relative;
+  box-sizing: content-box;
   width: 100%;
-  height: 18rem;
-  border-radius: var(--radius-panel);
+  height: calc(6 * var(--slot-height));
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: var(--radius-window);
   background:
-    repeating-linear-gradient(var(--color-line) 0 1px, transparent 1px 3rem),
-    repeating-linear-gradient(90deg, var(--color-line) 0 1px, transparent 1px 20%),
-    var(--color-background);
-  box-shadow: 0 0 0 1px var(--color-line);
+    repeating-linear-gradient(
+      color-mix(in srgb, currentColor 7%, transparent) 0 1px,
+      transparent 1px var(--slot-height)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, currentColor 7%, transparent) 0 1px,
+      transparent 1px 20%
+    ),
+    light-dark(#fafaf9, #1c1c1e);
 }
 
 .keycaps-grid span {
   position: absolute;
-  top: calc(var(--y) * 3rem + 2px);
+  top: calc(var(--y) * var(--slot-height) + 2px);
   left: calc(var(--x) * 20% + 2px);
   width: calc(20% - 4px);
-  height: calc(var(--n, 1) * 3rem - 4px);
+  height: calc(var(--n, 1) * var(--slot-height) - 4px);
   overflow: hidden;
-  padding: 2px 6px;
-  border-left: 3px solid light-dark(#285779, #9cc7ee);
+  padding: 3px 6px;
+  border-left: 2px solid #82a9e8;
   border-radius: var(--radius-sm);
-  background: light-dark(#ddecfb, #24394c);
-  color: light-dark(#285779, #cfe4f8);
+  background: light-dark(#dce8f7, #26394d);
+  color: light-dark(#344c69, #cfe4f8);
   font-size: var(--text-xs);
   white-space: nowrap;
+}
+
+.keycaps-grid span:nth-of-type(2) {
+  border-left-color: #9c84d8;
+  background: light-dark(#e8e1f6, #39304d);
+  color: light-dark(#584474, #decdf8);
+}
+
+.keycaps-grid span:nth-of-type(4) {
+  border-left-color: #6db79a;
+  background: light-dark(#dcefe5, #263f35);
+  color: light-dark(#315c49, #c6e7d8);
 }
 
 .keycaps-grid i {
   position: relative;
   display: block;
+  box-sizing: border-box;
   width: 20%;
-  height: 3rem;
-  border: 2px solid var(--color-accent);
+  height: var(--slot-height);
+  border: 1.5px solid var(--color-accent);
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
   translate: 200% 200%;
   transition: translate 90ms var(--ease-out);
 }
@@ -49,49 +72,55 @@
 .keycaps p {
   color: var(--color-muted);
   font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .keycaps-row {
   display: flex;
-  gap: var(--space-3);
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5vw, 0.875rem);
 }
 
 .keycaps button {
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 0;
-  border-radius: var(--radius-panel);
-  background: var(--color-background);
-  box-shadow:
-    0 0 0 1px var(--color-line),
-    0 4px 0 var(--color-line);
-  font-family: var(--font-mono);
-  font-size: var(--text-xl);
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 5vw, 4.25rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 0.75rem;
+  background: light-dark(#ffffff, #29292c);
+  box-shadow: 0 3px 0 light-dark(#e2e2e5, #101012);
+  color: inherit;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
   transition:
+    background 120ms var(--ease-out),
     translate 60ms var(--ease-out),
-    box-shadow 60ms var(--ease-out),
-    background-color 60ms var(--ease-out);
+    box-shadow 60ms var(--ease-out);
+}
+
+.keycaps button:hover {
+  background: light-dark(#f0f0f2, #353538);
 }
 
 .keycaps button:active,
 .keycaps button.pressed {
   background: var(--color-accent);
   color: var(--color-on-accent);
-  box-shadow: 0 0 0 1px var(--color-line);
-  translate: 0 4px;
+  box-shadow: 0 1px 0 var(--color-accent-shade);
+  translate: 0 2px;
 }
 
-.keycaps-auto {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--control-compact);
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  cursor: pointer;
+.keycaps button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-.keycaps-auto input {
-  accent-color: var(--color-accent);
+@media (prefers-reduced-motion: reduce) {
+  .keycaps-grid i,
+  .keycaps button {
+    transition: none;
+  }
 }

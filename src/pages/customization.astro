@@ -1,0 +1,119 @@
+---
+import Facts from "../components/features/Facts.astro";
+import Feature from "../components/features/Feature.astro";
+import Showcase from "../components/features/Showcase.astro";
+import DownloadBand from "../components/sections/DownloadBand.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import ThemeStrip from "../components/sections/ThemeStrip.astro";
+import Screenshot from "../components/ui/Screenshot.astro";
+import Snippet from "../components/ui/Snippet.astro";
+import themes from "../data/themes.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { guide, sitePath } from "../links";
+
+const half = "(min-width: 60rem) 54vw, 94vw";
+const names = new Intl.ListFormat("en").format(themes.map((theme) => theme.label));
+const layouts = [
+  { title: "Essential", text: "A slim sidebar and the calendar. The default for new installs." },
+  { title: "Workspace", text: "Sidebar, toolbar and an optional panel for more context." },
+  { title: "Focus", text: "Only the calendar, driven from the keyboard." },
+  { title: "Classic", text: "The earlier dayctl layout with dense events." },
+];
+const config = `schema_version = 2
+
+[appearance]
+mode = "system"
+dark_theme = "dracula"
+accent = "#3B82F6"
+
+[layout]
+preset = "focus"
+workspace_order = ["tasks", "calendar"]
+
+[tasks]
+layout = "planning"
+
+[aliases]
+gm = "goto next monday"`;
+---
+
+<BaseLayout
+  title="Customizable calendar for macOS: themes, layouts, TOML | dayctl"
+  description="Change how your calendar and task list look and work: seven themes in light and dark, accent colors, event styles, layouts, custom shortcuts and a TOML configuration file."
+>
+  <div class="sections">
+    <PageHero
+      title="Simple at first. Yours after that."
+      lead="dayctl starts with a clean default. When you want more, change its colors, its layout and its keys. Changes apply at once, with no Save button."
+    >
+      <div class="settings">
+        <Screenshot
+          sizes="(min-width: 60rem) 52rem, 94vw"
+          name="appearance-settings"
+          priority
+          alt="Appearance settings with light, dark and automatic modes, accent colors and app icons"
+        />
+      </div>
+    </PageHero>
+    <Showcase
+      title={`${themes.length} themes, light and dark.`}
+      text={`${names}. Pick one for light mode and another for dark, and dayctl follows your Mac.`}
+    >
+      <ThemeStrip />
+    </Showcase>
+    <Feature
+      title="Colors that stay readable."
+      text="Follow the macOS accent color, use the one from the theme or enter your own. Events take their hue from the calendar and adapt to light and dark. Show them soft, solid, outlined, minimal or classic."
+      flip
+    >
+      <Screenshot name="theme-nord" sizes={half} alt="The week view in the Nord light theme" />
+    </Feature>
+    <Feature
+      title="Arrange the workspace."
+      text="Choose which workspace comes first and which one opens at start. Show, hide and reorder the sidebar sections of Calendar and Tasks separately, on the left or on the right."
+    >
+      <Screenshot
+        name="workspace-settings"
+        sizes={half}
+        alt="Workspace settings with layout previews, workspace order and sidebar sections"
+      />
+    </Feature>
+    <Facts items={layouts} label="Layout presets" />
+    <Feature
+      title="A task list with as much around it as you like."
+      text="Show the list alone, with details or with the plan of the day. Set its width, what each row shows, and how tasks are grouped and sorted."
+      flip
+    >
+      <Screenshot
+        name="tasks-planning"
+        dark="tasks-planning-dark"
+        sizes={half}
+        alt="The planning layout with today's tasks next to the day in the calendar"
+      />
+    </Feature>
+    <Feature
+      id="configuration"
+      title="One file for all of it."
+      text="Every setting lives in a readable TOML file that lists only what you changed. Edit it by hand, keep it with your dotfiles and use it on another Mac. It never contains accounts, passwords or calendar data."
+    >
+      <p slot="link" class="link-row">
+        <a class="text-link" href={guide("configuration")}>
+          All configuration keys
+        </a>
+        <a class="text-link" href={sitePath("/keyboard/")}>
+          Custom shortcuts
+        </a>
+      </p>
+      <Snippet label="~/.config/dayctl/dayctl.toml" code={config} />
+    </Feature>
+    <DownloadBand />
+  </div>
+</BaseLayout>
+
+<style>
+  .settings {
+    width: 100%;
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+</style>

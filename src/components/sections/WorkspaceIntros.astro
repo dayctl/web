@@ -1,0 +1,61 @@
+---
+import { sitePath } from "../../links";
+import Screenshot from "../ui/Screenshot.astro";
+
+const intros = [
+  {
+    title: "A calendar that keeps up with you.",
+    text: "A day, a week, a month or any 2 to 6 days. Drag events around, repeat them your way and get reminded in time.",
+    href: sitePath("/calendar/"),
+    link: "Explore the calendar",
+    image: "month",
+    dark: undefined,
+    alt: "The month view with events from three calendars, all-day events and task due dates",
+  },
+  {
+    title: "Tasks that find their time.",
+    text: "Collect them in the Inbox, sort them into lists and tags, then drag one into the week to block time for it.",
+    href: sitePath("/tasks/"),
+    link: "Explore tasks",
+    image: "task-details",
+    dark: "task-details-dark",
+    alt: "A task list with the details of one task: time blocks, due date, estimate, Markdown notes and subtasks",
+  },
+];
+---
+
+<div class="container columns">
+  {intros.map((intro) => (
+    <section>
+      <h2>{intro.title}</h2>
+      <p class="lead">{intro.text}</p>
+      <a class="text-link" href={intro.href}>
+        {intro.link}
+      </a>
+      <Screenshot
+        name={intro.image}
+        dark={intro.dark}
+        sizes="(min-width: 60rem) 42rem, 94vw"
+        alt={intro.alt}
+      />
+    </section>
+  ))}
+</div>
+
+<style>
+  section {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  }
+
+  a {
+    margin-bottom: var(--space-4);
+  }
+</style>

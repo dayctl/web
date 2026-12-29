@@ -1,0 +1,22 @@
+---
+import { links, sitePath } from "../../links";
+import ButtonLink from "../ui/ButtonLink.astro";
+---
+
+<div class="download-actions">
+  <ButtonLink href={sitePath("/download/")} size="large">
+    Download for macOS
+  </ButtonLink>
+  <ButtonLink href={links.repository} size="large" variant="neutral">
+    View on GitHub
+  </ButtonLink>
+</div>
+
+<style>
+  .download-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: inherit;
+    gap: var(--space-3);
+  }
+</style>

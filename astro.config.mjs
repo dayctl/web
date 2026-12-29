@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   output: "static",
-  site: "https://dayctl.github.io",
-  base: "/web",
+  site: process.env.SITE_ORIGIN ?? "https://dayctl.github.io",
+  base: process.env.SITE_BASE ?? "/web",
+  trailingSlash: "always",
 });

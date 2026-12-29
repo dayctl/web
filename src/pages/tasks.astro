@@ -1,0 +1,144 @@
+---
+import Facts from "../components/features/Facts.astro";
+import Feature from "../components/features/Feature.astro";
+import Showcase from "../components/features/Showcase.astro";
+import DownloadActions from "../components/sections/DownloadActions.astro";
+import DownloadBand from "../components/sections/DownloadBand.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import TaskViews from "../components/sections/TaskViews.astro";
+import Screenshot from "../components/ui/Screenshot.astro";
+import ShortcutTable from "../components/ui/ShortcutTable.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { sitePath } from "../links";
+
+const half = "(min-width: 60rem) 54vw, 94vw";
+const details = [
+  {
+    title: "Subtasks",
+    text: "Break a task into steps. Completing the task completes what is left.",
+  },
+  {
+    title: "Markdown notes",
+    text: "Write headings, lists, quotes, code and links. They are shown formatted, right in the task.",
+  },
+  {
+    title: "Priorities",
+    text: "Low, medium or high, shown by a mark and the color of the check ring.",
+  },
+  {
+    title: "Due dates",
+    text: "Type tomorrow, friday or +3d. Overdue tasks move to the top of Today.",
+  },
+  { title: "Estimates", text: "Say how long a task takes, such as 45m, and plan with it." },
+  {
+    title: "Filter, group and sort",
+    text: "Group by schedule, list or priority. Sort by due date, title and more, or by hand.",
+  },
+];
+---
+
+<BaseLayout
+  title="To-do list and task manager for macOS with time blocking | dayctl"
+  description="A free, open-source to-do app inside your calendar: lists, tags, subtasks, Markdown notes, due dates and time blocking. Tasks work offline and stay on your Mac."
+>
+  <div class="sections">
+    <PageHero
+      title="To-do lists that know your calendar."
+      lead="Write down what needs doing, decide what matters today and give it a place in the week. Tasks and events share one workspace."
+    >
+      <DownloadActions slot="actions" />
+      <Screenshot
+        name="tasks-planning"
+        dark="tasks-planning-dark"
+        priority
+        alt="The Today view with overdue, scheduled and unscheduled tasks, next to the plan of the day"
+      />
+    </PageHero>
+    <TaskViews />
+    <Feature
+      title="Write it down before it is gone."
+      text="Press one shortcut from anywhere in dayctl to add a task to the Inbox. While you type, @ picks a list, # a tag, ! a priority and ^ a date."
+      flip
+    >
+      <Screenshot
+        name="task-capture-crop"
+        plain
+        sizes={half}
+        alt="A new task being typed, with the list Work suggested after the at sign"
+      />
+    </Feature>
+    <Feature
+      title="Lists for areas, tags for everything else."
+      text="Give each list a name, a color and an icon. Tags cut across lists, so calls, errands or ideas are one click away wherever they are filed."
+    >
+      <Screenshot
+        name="tasks-list"
+        sizes={half}
+        alt="The Work list with priorities, tags, estimates, due dates and planned times"
+      />
+    </Feature>
+    <Showcase
+      title="Room for the details."
+      text="Show the list alone, keep the details open beside it, or plan with the day next to your tasks."
+    >
+      <Screenshot
+        name="task-details"
+        dark="task-details-dark"
+        alt="Task details with three time blocks, a due date, an estimate, Markdown notes and subtasks"
+      />
+    </Showcase>
+    <Facts items={details} label="What a task can hold" />
+    <Showcase
+      id="time-blocking"
+      title="Time blocking without a second app."
+      text="Drag a task from the sidebar into the week, or place it with the cursor. Split longer work into several blocks, then move, resize and complete them in the calendar."
+    >
+      <Screenshot
+        name="task-placement"
+        alt="A task being placed on Thursday with the keyboard, with a preview of its time"
+      />
+    </Showcase>
+    <div class="container columns">
+      <ShortcutTable
+        caption="Plan from the keyboard"
+        category="Tasks"
+        actions={[
+          "New task in Inbox, from anywhere",
+          "Schedule for today",
+          "Set the due date",
+          "Place a chosen task at the cursor or selection",
+          "Move the selected time block with the cursor",
+          "Complete the task of a time block",
+        ]}
+      />
+      <section class="local" aria-labelledby="local-title">
+        <h2 id="local-title">Tasks stay on this Mac.</h2>
+        <p class="lead">
+          Tasks, lists and time blocks are saved in the local database and work offline. They are
+          not synchronized: not to Google Calendar, not to CalDAV and not between your computers.
+        </p>
+        <p class="link-row">
+          <a class="text-link" href={sitePath("/shortcuts/")}>
+            All task shortcuts
+          </a>
+          <a class="text-link" href={sitePath("/privacy/")}>
+            Privacy policy
+          </a>
+        </p>
+      </section>
+    </div>
+    <DownloadBand />
+  </div>
+</BaseLayout>
+
+<style>
+  .local {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  }
+</style>

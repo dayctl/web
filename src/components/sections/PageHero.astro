@@ -1,0 +1,53 @@
+---
+interface Props {
+  title: string;
+  lead: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<section class="page-hero container">
+  <div class="page-hero-text">
+    <h1>{title}</h1>
+    <div class="page-hero-side">
+      <p class="lead">{lead}</p>
+      <slot name="actions" />
+    </div>
+  </div>
+  <slot />
+</section>
+
+<style>
+  .page-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(3rem, 7vw, 6rem);
+  }
+
+  .page-hero-text {
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+    align-items: end;
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+  }
+
+  .page-hero-side {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 60rem) {
+    .page-hero-text {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+</style>

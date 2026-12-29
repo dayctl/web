@@ -386,7 +386,7 @@
       "vim": "`Enter` `Escape`"
     },
     {
-      "category": "Search and commands",
+      "category": "Search",
       "action": "Search events and tasks",
       "standard": "`Mod+Shift+F`",
       "vim": "`Mod+Shift+F`"

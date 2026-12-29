@@ -1,5 +1,5 @@
 ---
-import { links, pages, sitePath } from "../../links";
+import { footerGroups, sitePath } from "../../links";
 ---
 
 <footer class="container footer">
@@ -8,25 +8,30 @@ import { links, pages, sitePath } from "../../links";
       <img src={sitePath("/branding/app-icon.svg")} alt="" width="28" height="28" />
       <span>dayctl</span>
     </a>
+    <p>run your own day.</p>
   </div>
 
   <nav aria-label="Footer">
-    {pages.map((page) => (
-      <a href={page.href}>{page.label}</a>
+    {footerGroups.map((group) => (
+      <div>
+        <h2>{group.title}</h2>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
     ))}
-    <a href={sitePath("/download")}>Download</a>
-    <a href={sitePath("/privacy")}>Privacy</a>
-    <a href={links.repository}>GitHub</a>
   </nav>
 </footer>
 
 <style>
   .footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--space-7);
     margin-top: var(--space-8);
     padding-block: var(--space-7);
     border-top: 1px solid var(--color-line);
@@ -36,6 +41,7 @@ import { links, pages, sitePath } from "../../links";
 
   .identity {
     display: grid;
+    align-content: start;
     justify-items: start;
     gap: var(--space-3);
   }
@@ -51,32 +57,44 @@ import { links, pages, sitePath } from "../../links";
   }
 
   nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-5);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-6);
   }
 
-  nav a,
-  .license {
+  h2 {
+    margin-bottom: var(--space-2);
+    color: var(--color-foreground);
+    font-size: var(--text-sm);
+    letter-spacing: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: var(--space-1);
     transition: color var(--duration-fast) var(--ease-out);
   }
 
-  nav a:hover,
-  .license:hover {
+  nav a:hover {
     color: var(--color-foreground);
   }
 
-  .license {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  @media (max-width: 56rem) {
+    .footer {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
   }
 
-  @media (max-width: 48rem) {
-    .footer {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-5);
-      padding-block: var(--space-6);
+  @media (pointer: coarse) {
+    nav a {
+      padding-block: var(--space-2);
     }
   }
 </style>

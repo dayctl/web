@@ -2,10 +2,10 @@
 import "./keycaps.css";
 
 const keys = [
-  ["h", "left", "Previous day"],
-  ["j", "down", "Later"],
-  ["k", "up", "Earlier"],
-  ["l", "right", "Next day"],
+  ["h", "Previous day"],
+  ["j", "Later"],
+  ["k", "Earlier"],
+  ["l", "Next day"],
 ] as const;
 ---
 
@@ -18,19 +18,15 @@ const keys = [
     <i data-cursor></i>
   </div>
   <p data-position role="status">
-    Press h j k l, or tap them.
+    Try the keys.
   </p>
   <div class="keycaps-row">
-    {keys.map(([key, direction, label]) => (
-      <button type="button" data-move={direction} data-key={key} aria-label={`${key}: ${label}`}>
+    {keys.map(([key, label]) => (
+      <button type="button" data-key={key} aria-label={`${key}: ${label}`}>
         {key}
       </button>
     ))}
   </div>
-  <label class="keycaps-auto">
-    <input type="checkbox" data-auto checked />
-    Listen for h j k l without clicking
-  </label>
 </div>
 
 <script>

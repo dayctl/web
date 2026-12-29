@@ -1,0 +1,100 @@
+---
+import Keys from "../ui/Keys.astro";
+
+const recipes = [
+  {
+    title: "Create an event",
+    steps: [
+      ["`v`", "Start selecting at the cursor"],
+      ["`j` `j`", "Extend the time"],
+      ["`a`", "Open the editor with that time"],
+      ["`Mod+Enter`", "Save"],
+    ],
+  },
+  {
+    title: "Capture a task",
+    steps: [
+      ["`Mod+Shift+N`", "Start a task from anywhere in dayctl"],
+      ["`@` `#` `!` `^`", "Pick a list, tag, priority or date while typing"],
+      ["`Enter`", "Add it"],
+    ],
+  },
+  {
+    title: "Give it a time",
+    steps: [
+      ["`P`", "Place the selected task in the calendar"],
+      ["`h` `j` `k` `l`", "Move the preview"],
+      ["`J` `K`", "Make it longer or shorter"],
+      ["`Enter`", "Keep it there"],
+    ],
+  },
+] as const;
+---
+
+<section class="container recipes" aria-labelledby="recipes-title">
+  <h2 id="recipes-title">Three things worth learning first.</h2>
+  <div class="grid">
+    {recipes.map((recipe) => (
+      <div>
+        <h3>{recipe.title}</h3>
+        <ol>
+          {recipe.steps.map(([keys, text]) => (
+            <li>
+              <span class="step-keys">
+                <Keys value={keys} />
+              </span>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+  <p class="note">
+    These use the Vim keymap. The Standard keymap has its own shortcut for each step except
+    selecting time.
+  </p>
+</section>
+
+<style>
+  .recipes {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--space-7);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+  }
+
+  ol {
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .step-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .note {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+</style>

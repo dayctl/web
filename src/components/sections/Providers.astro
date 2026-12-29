@@ -1,0 +1,90 @@
+---
+const providers = [
+  { name: "On my Mac", access: "Read and write", note: "Local calendars. No account needed." },
+  { name: "Google Calendar", access: "Two-way sync", note: "One or more accounts." },
+  {
+    name: "CalDAV",
+    access: "Two-way sync",
+    note: "iCloud, Nextcloud, Fastmail, Radicale and other CalDAV servers.",
+  },
+  {
+    name: "Calendar subscriptions",
+    access: "View only",
+    note: "Public or private calendar links over https and webcal.",
+  },
+  {
+    name: "Files",
+    access: "Import and export",
+    note: "Import iCalendar, CSV and Excel. Export iCalendar and CSV.",
+  },
+] as const;
+---
+
+<div class="providers container">
+  <table>
+    <thead class="visually-hidden">
+      <tr>
+        <th scope="col">Source</th>
+        <th scope="col">Access</th>
+        <th scope="col">Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      {providers.map((item) => (
+        <tr>
+          <th scope="row">{item.name}</th>
+          <td class="access">{item.access}</td>
+          <td>{item.note}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .providers {
+    width: 100%;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: var(--space-4) var(--space-4) var(--space-4) 0;
+    border-top: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  tbody th {
+    width: 30%;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+  }
+
+  .access {
+    width: 22%;
+  }
+
+  td:last-child {
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 48rem) {
+    tr {
+      display: grid;
+      padding-block: var(--space-3);
+      border-top: 1px solid var(--color-line);
+    }
+
+    tbody th,
+    tbody td {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import Screenshot from "../ui/Screenshot.astro";
+
+const themes = [
+  { name: "theme-dracula", label: "Dracula" },
+  { name: "theme-catppuccin", label: "Catppuccin Latte" },
+  { name: "theme-gruvbox", label: "Gruvbox light" },
+  { name: "theme-tokyo-night", label: "Tokyo Night" },
+];
+---
+
+<div class="themes">
+  {themes.map((theme) => (
+    <figure>
+      <Screenshot
+        name={theme.name}
+        sizes="(min-width: 48rem) 40rem, 94vw"
+        alt={`The week view in the ${theme.label} theme`}
+      />
+      <figcaption>{theme.label}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+    gap: var(--space-7) var(--space-6);
+  }
+
+  figure {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  figcaption {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+</style>
