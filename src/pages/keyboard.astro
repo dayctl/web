@@ -1,0 +1,126 @@
+---
+import Facts from "../components/features/Facts.astro";
+import Feature from "../components/features/Feature.astro";
+import ProductDemo from "../components/product/ProductDemo.astro";
+import CommandFigures from "../components/sections/CommandFigures.astro";
+import DownloadBand from "../components/sections/DownloadBand.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import Recipes from "../components/sections/Recipes.astro";
+import Recording from "../components/sections/Recording.astro";
+import Screenshot from "../components/ui/Screenshot.astro";
+import ShortcutTable from "../components/ui/ShortcutTable.astro";
+import Snippet from "../components/ui/Snippet.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { sitePath } from "../links";
+
+const half = "(min-width: 60rem) 54vw, 94vw";
+const regions = [
+  {
+    title: "Reach every part of the window",
+    text: "F6 moves to the next region. In Vim, g and a letter goes straight to views, lists, tags or the small calendar.",
+  },
+  {
+    title: "See which keys come next",
+    text: "After a prefix such as g, the status bar lists the keys that can follow.",
+  },
+  {
+    title: "Switch workspaces",
+    text: "⌘1 opens Calendar and ⌘2 opens Tasks. Each one is exactly as you left it.",
+  },
+];
+const keymap = `[keyboard]
+vim = true
+
+[keyboard.keymap.vim]
+"calendar.nextDay" = ["l", "Mod+j"]
+
+[keybindings]
+"cmd+shift+s" = "sync"`;
+---
+
+<BaseLayout
+  title="Vim calendar and keyboard-driven task manager for macOS | dayctl"
+  description="Move through your week with Vim motions or standard Mac shortcuts. Create events, capture tasks, time block and run commands in dayctl without touching the mouse."
+>
+  <div class="sections">
+    <PageHero
+      title="Run the whole day from the keyboard."
+      lead="Start with the arrow keys and familiar ⌘ shortcuts. Turn on the Vim keymap when you want motions, counts and visual selection. Every shortcut can be changed."
+    >
+      <a slot="actions" class="button large accent" href="#try">
+        Try the keys
+      </a>
+      <Recording />
+    </PageHero>
+    <div class="container columns">
+      <ShortcutTable
+        caption="Move through the calendar"
+        category="Navigation"
+        actions={[
+          "Previous / next day",
+          "Previous / next time slot (or week, in Month)",
+          "Previous / next period",
+          "First / last time slot of the day",
+          "Today",
+        ]}
+      />
+      <ShortcutTable
+        caption="Move through tasks"
+        category="Tasks"
+        actions={[
+          "Next / previous task",
+          "Show / hide subtasks",
+          "Complete or reopen",
+          "Move to a list",
+          "Inbox, Today, Upcoming",
+        ]}
+      />
+    </div>
+    <Feature
+      title="Select time like text."
+      text="In the Vim keymap, v starts a selection and the motions extend it. V selects whole days. Press a and the event is created with those times."
+    >
+      <Screenshot
+        name="visual-selection"
+        sizes={half}
+        alt="Vim visual mode in the week view with a selected time range on Friday"
+      />
+    </Feature>
+    <Recipes />
+    <Facts items={regions} label="Finding your way around" />
+    <CommandFigures />
+    <Feature
+      title="Change any key."
+      text="Search the keymap in Settings, see conflicts before they bite and reset what you do not like. The same changes can live in your configuration file, together with shortcuts for whole commands."
+      flip
+    >
+      <a slot="link" class="text-link" href={sitePath("/customization/#configuration")}>
+        About the configuration file
+      </a>
+      <Screenshot
+        name="keyboard-settings"
+        sizes={half}
+        alt="Keyboard settings with the keymap choice and a searchable list of bindings"
+      />
+      <Snippet label="~/.config/dayctl/dayctl.toml" code={keymap} />
+    </Feature>
+    <section class="container try" id="try" aria-labelledby="try-title">
+      <h2 id="try-title">Try it here.</h2>
+      <p class="lead">
+        This is dayctl itself, with the Vim keymap and sample data. Click it, then press{" "}
+        <kbd class="keycap">j</kbd>, <kbd class="keycap">v</kbd> or <kbd class="keycap">a</kbd>.
+        Nothing you enter is saved.
+      </p>
+      <ProductDemo />
+    </section>
+    <DownloadBand />
+  </div>
+</BaseLayout>
+
+<style>
+  .try {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+</style>

@@ -12,7 +12,10 @@
     "astro": "astro",
     "check": "astro check && prettier --check src scripts *.md && node --test scripts/*.test.mjs && node scripts/check-lines.mjs",
     "format": "prettier --write src scripts *.md",
-    "sync": "node scripts/sync-content.mjs"
+    "check:site": "node scripts/check-site.mjs",
+    "sync": "node scripts/sync-content.mjs",
+    "sync:demo": "node scripts/sync-demo.mjs",
+    "sync:screenshots": "node scripts/sync-screenshots.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2"

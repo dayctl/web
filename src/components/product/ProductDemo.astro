@@ -1,0 +1,58 @@
+---
+import "./product-demo.css";
+import { sitePath } from "../../links";
+import Icon from "../ui/Icon.astro";
+import Keys from "../ui/Keys.astro";
+import Screenshot from "../ui/Screenshot.astro";
+
+interface Props {
+  priority?: boolean;
+}
+
+const { priority = false } = Astro.props;
+---
+
+<div
+  class="product-demo"
+  id="demo"
+  data-product-demo
+  data-src={sitePath("/demo/demo.html")}
+  data-state="idle"
+>
+  <div class="demo-window" data-window>
+    <div class="demo-poster">
+      <Screenshot
+        name="week-light"
+        dark="week-dark"
+        priority={priority}
+        sizes="(min-width: 88rem) 84rem, (min-width: 48rem) 94vw, 40rem"
+        alt="The week view of dayctl: events, task time blocks with check rings, and today's tasks in the sidebar"
+      />
+    </div>
+    <button type="button" class="button large accent demo-start" data-start hidden>
+      Try dayctl here
+    </button>
+  </div>
+  <div class="demo-bar" data-bar hidden>
+    <p class="demo-hint">
+      <span class="demo-keys">
+        This is the real app with sample data. Click it, then press <Keys value="`j`" /> to move,{" "}
+        <Keys value="`a`" /> for a new event or <Keys value="`:`" /> and <code>tasks</code>.{" "}
+        <Keys value="`Shift+Esc`" /> returns to the page.
+      </span>
+      <span class="demo-touch">This is the real app with sample data. Nothing is saved.</span>
+    </p>
+    <span class="visually-hidden" role="status" data-status></span>
+    <button type="button" class="button compact quiet" data-reset>
+      Reset
+    </button>
+    <button type="button" class="button compact quiet" data-full aria-pressed="false">
+      <Icon name="full" />
+      <span data-full-label>Full window</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import "./product-demo";
+</script>

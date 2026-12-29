@@ -1,0 +1,166 @@
+---
+import Facts from "../components/features/Facts.astro";
+import Feature from "../components/features/Feature.astro";
+import Showcase from "../components/features/Showcase.astro";
+import DownloadActions from "../components/sections/DownloadActions.astro";
+import DownloadBand from "../components/sections/DownloadBand.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import Providers from "../components/sections/Providers.astro";
+import Screenshot from "../components/ui/Screenshot.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { guide, sitePath } from "../links";
+
+const half = "(min-width: 60rem) 54vw, 94vw";
+const events = [
+  {
+    title: "Several calendars",
+    text: "Give each one a color, group them, reorder them by dragging and hide the ones you do not need right now.",
+  },
+  {
+    title: "Repeating events",
+    text: "Repeat by day, week, month or year at any interval. Change one occurrence or the whole series.",
+  },
+  {
+    title: "Direct editing",
+    text: "Drag to move an event, pull its edge to change its length, and undo when you change your mind.",
+  },
+  {
+    title: "Typed dates",
+    text: "Jump to next friday, week 12 or +3d, in the command line or in a date field.",
+  },
+  {
+    title: "Import and export",
+    text: "Bring in iCalendar, CSV and Excel files with a preview first, and export a calendar when you want a copy.",
+  },
+  {
+    title: "Event styles",
+    text: "Choose soft, solid, outline, minimal or classic events, and whether past ones fade.",
+  },
+];
+const limits = [
+  {
+    title: "What stays read-only",
+    text: "Subscriptions, calendars you may only view, and some events that belong to another organizer. You can still answer invitations.",
+  },
+  {
+    title: "Repeating events in connected calendars",
+    text: "You can change one occurrence or all of them. Changing this and following events works in local calendars only.",
+  },
+  {
+    title: "Offline",
+    text: "Everything already synchronized stays available. Changes you make are kept and sent when the provider can be reached.",
+  },
+];
+---
+
+<BaseLayout
+  title="Calendar app for macOS with Google Calendar and CalDAV | dayctl"
+  description="A modern, customizable Mac calendar with day, week, month and custom views, recurring events, reminders, a menu bar agenda and two-way Google Calendar and CalDAV sync."
+>
+  <div class="sections">
+    <PageHero
+      title="A Mac calendar without the clutter."
+      lead="Your week in front, everything else out of the way. dayctl brings local, Google and CalDAV calendars into one Mac app."
+    >
+      <DownloadActions slot="actions" />
+      <Screenshot
+        name="week-light"
+        dark="week-dark"
+        priority
+        alt="The week view with events from three calendars, all-day events and task time blocks"
+      />
+    </PageHero>
+    <Showcase
+      title="Day, week, month, or your own number of days."
+      text="Switch views with one key. Custom views show 2 to 6 days when a week is too much and a day too little."
+    >
+      <div class="columns">
+        <Screenshot
+          name="day"
+          sizes="(min-width: 60rem) 42rem, 94vw"
+          alt="The day view with events and task time blocks from morning to evening"
+        />
+        <Screenshot
+          name="month"
+          sizes="(min-width: 60rem) 42rem, 94vw"
+          alt="The month view with week numbers"
+        />
+      </div>
+    </Showcase>
+    <Feature
+      title="Create an event where you are looking."
+      text="Select a time and the editor opens beside it. Set the calendar, repeat rule, reminders, location and notes without losing sight of the week."
+      flip
+    >
+      <Screenshot
+        name="event-create"
+        sizes={half}
+        alt="The event editor next to the selected time on Friday"
+      />
+    </Feature>
+    <Facts items={events} label="Working with events" />
+    <Feature
+      title="Know what is next."
+      text="Native notifications arrive before an event starts, and you can open, snooze or dismiss them. The optional menu bar agenda counts down to the next event and has a quick add field."
+    >
+      <a slot="link" class="text-link" href={guide("notifications")}>
+        How reminders are delivered
+      </a>
+      <div class="agenda">
+        <Screenshot
+          name="menu-bar-agenda"
+          plain
+          sizes="20rem"
+          alt="The menu bar agenda with the current event, what is up next, tomorrow and a quick add field"
+        />
+      </div>
+    </Feature>
+    <Feature
+      title="Answer an invitation where you see it."
+      text="Guests, the meeting link and your answer are part of the event. You can also share the Google calendars you own from dayctl."
+      flip
+    >
+      <div class="invitation">
+        <Screenshot
+          name="invitation"
+          plain
+          sizes="24rem"
+          alt="Event details with guests, a meeting link and buttons to accept, answer maybe or decline"
+        />
+      </div>
+    </Feature>
+    <Showcase
+      id="connections"
+      title="Connect what you already use."
+      text="Google Calendar and CalDAV accounts sync both ways, straight from your Mac to the provider."
+    >
+      <Providers />
+    </Showcase>
+    <Facts items={limits} label="Limits of connected calendars" />
+    <Feature
+      title="Tasks share the grid."
+      text="A task you give a time shows up as an outlined block with a check ring. A due date is a small flag at the top of the day. Both stay on your Mac and are never sent to a calendar provider."
+      flip
+    >
+      <a slot="link" class="text-link" href={sitePath("/tasks/#time-blocking")}>
+        Plan tasks in the calendar
+      </a>
+      <Screenshot
+        name="task-placement"
+        sizes={half}
+        alt="A task being placed between events in the week view"
+      />
+    </Feature>
+    <DownloadBand />
+  </div>
+</BaseLayout>
+
+<style>
+  .agenda {
+    width: min(20rem, 100%);
+  }
+
+  .invitation {
+    width: min(24rem, 100%);
+  }
+</style>

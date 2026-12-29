@@ -1,4 +1,4 @@
-import { transition } from "../demo/themes";
+import { transition } from "../../lib/transition";
 
 const radios = document.querySelectorAll<HTMLInputElement>('input[name="theme"]');
 const root = document.documentElement;

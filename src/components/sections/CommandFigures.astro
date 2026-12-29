@@ -1,0 +1,79 @@
+---
+import Keys from "../ui/Keys.astro";
+import Screenshot from "../ui/Screenshot.astro";
+
+const sizes = "(min-width: 60rem) 42rem, 94vw";
+---
+
+<section class="container commands" aria-labelledby="commands-title">
+  <h2 id="commands-title">Say what you want done.</h2>
+  <div class="columns">
+    <figure>
+      <Screenshot
+        name="command-palette-crop"
+        plain
+        sizes={sizes}
+        alt="The command palette with results for the word task, each with its shortcut"
+      />
+      <figcaption>
+        <h3>Command palette</h3>
+        <p>
+          <Keys value="`Mod+K`" /> finds any action, event, task, calendar or setting, and shows the
+          shortcut to use next time.
+        </p>
+      </figcaption>
+    </figure>
+    <figure>
+      <Screenshot
+        name="command-line-crop"
+        plain
+        sizes={sizes}
+        alt="The command line at the bottom of the window, suggesting themes for the theme command"
+      />
+      <figcaption>
+        <h3>Command line</h3>
+        <p>
+          <Keys value="`:`" /> takes commands such as <code>:move friday 11:00</code>,{" "}
+          <code>:goto next week</code> and <code>:task due tomorrow</code>, and completes them as
+          you type.
+        </p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .commands {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  figure {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    min-width: 0;
+    margin: 0;
+  }
+
+  figcaption {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+  }
+
+  p {
+    max-width: 34rem;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+
+  code {
+    color: var(--color-foreground);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+</style>

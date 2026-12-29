@@ -1,18 +1,10 @@
 ---
-import { sitePath } from "../links";
 import "../styles/global.css";
 import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
+import Seo from "../components/layout/Seo.astro";
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const {
-  title = "dayctl: your time, your way",
-  description = "A free, open-source, customizable calendar for macOS.",
-} = Astro.props;
+type Props = Parameters<typeof Seo>[0];
 ---
 
 <!doctype html>
@@ -20,10 +12,7 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={sitePath("/branding/app-icon.svg")} />
-    <link rel="apple-touch-icon" href={sitePath("/branding/app-icon.png")} />
-    <title>{title}</title>
+    <Seo {...Astro.props} />
     <script is:inline>
       (() => {
         let theme;

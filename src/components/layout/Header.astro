@@ -1,5 +1,5 @@
 ---
-import { links, pages, sitePath } from "../../links";
+import { navigation, sitePath } from "../../links";
 import ButtonLink from "../ui/ButtonLink.astro";
 import Appearance from "../ui/Appearance.astro";
 import "./header.css";
@@ -8,7 +8,9 @@ const normalizePath = (href: string) =>
   new URL(href, Astro.url).pathname.replace(/\/+$/, "") || "/";
 
 const current = (href: string) =>
-  normalizePath(href) === normalizePath(Astro.url.pathname) ? ("page" as const) : undefined;
+  href.startsWith("/") && normalizePath(href) === normalizePath(Astro.url.pathname)
+    ? ("page" as const)
+    : undefined;
 ---
 
 <header class="site-header">
@@ -30,21 +32,20 @@ const current = (href: string) =>
 
     <div class="site-header-menu" id="site-menu" popover>
       <nav class="site-header-nav" aria-label="Main navigation">
-        {pages.map((page) => (
+        {navigation.map((page) => (
           <a href={page.href} aria-current={current(page.href)}>
             {page.label}
           </a>
         ))}
-        <a href={links.repository}>GitHub</a>
       </nav>
 
       <Appearance name="theme" label="Website appearance" />
     </div>
 
     <ButtonLink
-      href={sitePath("/download")}
+      href={sitePath("/download/")}
       size="compact"
-      current={current(sitePath("/download"))}
+      current={current(sitePath("/download/"))}
     >
       Download
     </ButtonLink>

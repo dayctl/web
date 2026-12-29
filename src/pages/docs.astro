@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { guide, links, sitePath } from "../links";
+
+const groups = [
+  {
+    title: "Start here",
+    items: [
+      [sitePath("/download/"), "Install dayctl", "Downloads, Homebrew and the first launch."],
+      [sitePath("/calendar/"), "Calendar", "Views, events, reminders and connected calendars."],
+      [sitePath("/tasks/"), "Tasks", "Lists, views, details and time blocking."],
+      [sitePath("/keyboard/"), "Keyboard", "Standard and Vim keymaps, with a demo to try."],
+      [sitePath("/shortcuts/"), "Shortcut reference", "Search every default key and command."],
+    ],
+  },
+  {
+    title: "Guides",
+    items: [
+      [guide("configuration"), "Configuration file", "Every key, its values and its default."],
+      [
+        guide("keyboard-shortcuts") + "#command-line",
+        "Command line",
+        "Commands, aliases and the dates you can type.",
+      ],
+      [guide("notifications"), "Reminders and menu bar", "When and where a reminder appears."],
+      [guide("import-export"), "Import and export", "File formats, duplicates and limits."],
+      [
+        guide("calendar-providers"),
+        "Calendar providers",
+        "How synchronization, conflicts and read-only events work.",
+      ],
+      [guide("recurrence"), "Repeating events", "Which rules are supported and how edits apply."],
+    ],
+  },
+  {
+    title: "Development",
+    items: [
+      [links.contributing, "Contributing", "How to propose and submit a change."],
+      [guide("development"), "Development guide", "Set up the toolchain and run the checks."],
+      [
+        guide("architecture"),
+        "Architecture",
+        "How the interface and the native layer fit together.",
+      ],
+      [guide("database"), "Database", "What is stored and how it is upgraded."],
+      [guide("google-calendar"), "Google Calendar setup", "Use your own OAuth client in a build."],
+      [links.security, "Security", "Data handling and how to report a vulnerability."],
+    ],
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Documentation | dayctl"
+  description="Guides for using, configuring and developing dayctl: installation, calendars, tasks, keyboard shortcuts, the TOML configuration file, sync and architecture."
+>
+  <div class="container page-head">
+    <h1>Documentation</h1>
+    <p class="lead">
+      Learn the basics here. Detailed guides are kept with the source code on GitHub, so they match
+      what the app does.
+    </p>
+  </div>
+  <div class="container groups">
+    {groups.map((group) => (
+      <section>
+        <h2>{group.title}</h2>
+        <ul>
+          {group.items.map(([href, title, text]) => (
+            <li>
+              <a href={href}>{title}</a>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-7);
+    padding-top: var(--space-5);
+  }
+
+  section {
+    display: grid;
+    gap: var(--space-4) var(--space-7);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-5) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  a:hover {
+    text-decoration-color: var(--color-accent);
+  }
+
+  p {
+    margin-top: var(--space-1);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 60rem) {
+    section {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+  }
+</style>

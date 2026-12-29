@@ -11,6 +11,7 @@
   --color-accent: #fecb2c;
   --color-accent-hover: #ffd95c;
   --color-on-accent: #161614;
+  --color-accent-shade: #6b530a;
   --color-focus: light-dark(#161614, #fecb2c);
   --color-surface-hover: light-dark(#ececf0, #343438);
   --color-surface-pressed: light-dark(#e0e0e6, #3e3e43);
@@ -32,7 +33,7 @@
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
-  --text-display: clamp(2.75rem, 5vw, 4.5rem);
+  --text-display: clamp(2.5rem, 5.5vw, 4.75rem);
   --text-title: clamp(2rem, 3vw, 3rem);
 
   --weight-regular: 400;

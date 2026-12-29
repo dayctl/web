@@ -1,0 +1,61 @@
+---
+import { links, sitePath } from "../../links";
+
+const items = [
+  {
+    title: "Stays on your Mac.",
+    text: "Events and tasks live in a local database and work offline. No dayctl account, no server, no analytics in the app.",
+    href: sitePath("/privacy/"),
+    link: "Privacy policy",
+  },
+  {
+    title: "Built in the open.",
+    text: "Free under the MIT license. Read the code, report a problem or send a change.",
+    href: links.repository,
+    link: "Source code",
+  },
+  {
+    title: "Works with your calendars.",
+    text: "Two-way sync with Google Calendar and CalDAV, including iCloud, Nextcloud and Fastmail. Subscribe to calendar links or import files.",
+    href: sitePath("/calendar/#connections"),
+    link: "What each connection supports",
+  },
+];
+---
+
+<div class="container openness">
+  {items.map((item) => (
+    <section>
+      <h2>{item.title}</h2>
+      <p>{item.text}</p>
+      <a class="text-link" href={item.href}>
+        {item.link}
+      </a>
+    </section>
+  ))}
+</div>
+
+<style>
+  .openness {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-7);
+  }
+
+  section {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  p {
+    max-width: 28rem;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+</style>
