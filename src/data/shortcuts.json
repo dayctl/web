@@ -1,5 +1,5 @@
 {
-  "version": "0.2.9",
+  "version": "0.2.10",
   "shortcuts": [
     {
       "category": "Navigation",
@@ -171,6 +171,12 @@
     },
     {
       "category": "Application controls",
+      "action": "Move a focused calendar or group in the sidebar",
+      "standard": "`Alt+↑` / `Alt+↓`",
+      "vim": "`Alt+↑` / `Alt+↓`"
+    },
+    {
+      "category": "Application controls",
       "action": "Open a calendar window",
       "standard": "`Mod+1`",
       "vim": "`Mod+1`"
@@ -240,6 +246,26 @@
     {
       "usage": "`:calendar default <calendar>`",
       "action": "Choose the calendar for new events"
+    },
+    {
+      "usage": "`:calendar add`",
+      "action": "Add a calendar or an account"
+    },
+    {
+      "usage": "`:import`",
+      "action": "Import a calendar file"
+    },
+    {
+      "usage": "`:export <calendar>`",
+      "action": "Export a calendar as an iCalendar file"
+    },
+    {
+      "usage": "`:group new <name>`",
+      "action": "Create a calendar group"
+    },
+    {
+      "usage": "`:group toggle <group>`",
+      "action": "Show or hide a calendar group"
     },
     {
       "usage": "`:sync [account]`, `:sync status`",
