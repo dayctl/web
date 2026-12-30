@@ -1,5 +1,56 @@
 [
   {
+    "version": "0.3.1",
+    "date": "2026-12-30",
+    "url": "https://github.com/dayctl/dayctl/releases/tag/v0.3.1",
+    "entries": [
+      {
+        "type": "Added",
+        "description": "Interface scale from 80% to 150% in Appearance settings, with shortcuts, commands and a configuration key."
+      },
+      {
+        "type": "Improved",
+        "description": "Settings pages can be browsed with the arrow keys, or `j` and `k` with the Vim keymap."
+      },
+      {
+        "type": "Improved",
+        "description": "Resetting the workspace layout also restores the toolbar, status bar and the other interface options."
+      },
+      {
+        "type": "Improved",
+        "description": "Completing a task is faster in large libraries."
+      },
+      {
+        "type": "Fixed",
+        "description": "Renaming a tag to the same name in a different case, including letters such as É."
+      },
+      {
+        "type": "Fixed",
+        "description": "`:move` and `:task due` doing nothing when a task due date was given a time; they now explain that a due date has no time."
+      },
+      {
+        "type": "Fixed",
+        "description": "`:tasks` not accepting the name of a list."
+      },
+      {
+        "type": "Fixed",
+        "description": "Task details becoming slow with deeply nested or very long Markdown notes."
+      },
+      {
+        "type": "Fixed",
+        "description": "Keyboard focus staying in the hidden workspace after switching between Calendar and Tasks."
+      },
+      {
+        "type": "Fixed",
+        "description": "Moving through tasks with the arrow keys jumping into the title after task details had been opened."
+      },
+      {
+        "type": "Fixed",
+        "description": "Toolbar buttons cut off in small windows."
+      }
+    ]
+  },
+  {
     "version": "0.3.0",
     "date": "2026-12-29",
     "url": "https://github.com/dayctl/dayctl/releases/tag/v0.3.0",

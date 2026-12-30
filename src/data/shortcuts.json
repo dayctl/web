@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "shortcuts": [
     {
       "category": "Navigation",
@@ -429,6 +429,18 @@
     },
     {
       "category": "Application controls",
+      "action": "Increase / decrease the interface scale",
+      "standard": "`Mod+=` / `Mod+-`",
+      "vim": "`Mod+=` / `Mod+-`"
+    },
+    {
+      "category": "Application controls",
+      "action": "Reset the interface scale",
+      "standard": "`Mod+0`",
+      "vim": "`Mod+0`"
+    },
+    {
+      "category": "Application controls",
       "action": "Cancel / close",
       "standard": "`Escape`",
       "vim": "`Escape`"
@@ -461,7 +473,7 @@
     },
     {
       "usage": "`:move <date>` (`:reschedule`)",
-      "action": "Move the selected event to a date or time"
+      "action": "Move the selected event to a date or time, a task due date to a date"
     },
     {
       "usage": "`:calendar move <calendar>`",
@@ -570,6 +582,10 @@
     {
       "usage": "`:style <style>`, `:motion <intensity>`",
       "action": "Change event style or motion"
+    },
+    {
+      "usage": "`:scale <percent>`, `:scale up`, `down` or `reset`",
+      "action": "Change the interface scale"
     },
     {
       "usage": "`:layout <layout>`, `:focus`",
